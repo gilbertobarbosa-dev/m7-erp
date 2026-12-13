@@ -243,9 +243,11 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 #m7-trial-block .trial-block-actions a{background:linear-gradient(115deg,var(--m7-blue),#0958A0)}
 @media print{footer{display:none!important}}
 
+</style>
 
-#m7-login-gate .gate-topbar{flex-direction:column;gap:4px}
-#m7-login-gate .gate-topbar .gate-brand-subtitle{display:block;color:#a9f3c9;font-size:11px;font-weight:900;letter-spacing:.16em;line-height:1.2}
+<style id="g360-brand-adjustments">
+#m7-login-gate .gate-topbar strong{display:block;width:100%}
+#m7-login-gate .gate-topbar span{display:block;width:100%;margin-top:-8px;color:#a9f3c9;font-size:12px;font-weight:900;letter-spacing:.14em}
 </style>
 </head>
 <body>
@@ -274,7 +276,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 <div id="m7-login-gate" aria-modal="true" role="dialog" aria-label="Acesso ao G-360 Gestão Integrada">
  <div class="gate-shell">
   <section class="gate-intro">
-   <div class="gate-topbar" aria-label="Identificação e contato"><strong>G-360</strong><span class="gate-brand-subtitle">GESTÃO INTEGRADA</span><div class="gate-contact"><a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">WhatsApp (48) 99163-7371</a></div></div>
+   <div class="gate-topbar" aria-label="Identificação e contato"><strong>G-360</strong><span>GESTÃO INTEGRADA</span><div class="gate-contact"><a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">WhatsApp (48) 99163-7371</a></div></div>
    <div class="gate-praise">DEUS SEJA LOUVADO</div>
   </section>
   <section class="gate-form">
@@ -301,7 +303,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
    </div>
    <div id="gate-mfa" hidden>
     <h2>Verificação em duas etapas</h2>
-    <p class="k" style="margin:0">Abra o aplicativo autenticador (Google Authenticator, Microsoft Authenticator, Authy…) e digite o código de 6 números do Gilberto ERP.</p>
+    <p class="k" style="margin:0">Abra o aplicativo autenticador (Google Authenticator, Microsoft Authenticator, Authy…) e digite o código de 6 números do G-360.</p>
     <div class="gate-field"><label for="gate-mfa-code">Código de 6 números</label><input id="gate-mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="letter-spacing:.35em;text-align:center;font-size:20px"></div>
     <button id="gate-mfa-ok" type="button" style="min-height:50px;margin-top:12px">Confirmar e entrar</button>
     <button id="gate-mfa-cancel" class="gate-secondary" type="button">Cancelar e sair</button>
@@ -479,7 +481,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
  </section>
 
 </main>
-<footer class="noprint"><div class="footer-inner footer-backup-only"><p class="footer-sign">Gestão Comercial • Desenvolvido por Gilberto Barbosa</p><div class="row2 bk footer-backup" style="max-width:420px;margin:0"><button class="sm gh" id="bk-copy">Copiar backup</button><button class="sm gh" id="bk-load">Restaurar backup</button></div></div></footer>
+<footer class="noprint"><div class="footer-inner footer-backup-only"><p class="footer-sign">G-360 — Gestão Integrada<br>Desenvolvido por Gilberto Barbosa</p><div class="row2 bk footer-backup" style="max-width:420px;margin:0"><button class="sm gh" id="bk-copy">Copiar backup</button><button class="sm gh" id="bk-load">Restaurar backup</button></div></div></footer>
 <div id="nav-backdrop" aria-hidden="true"></div>
 <nav id="nav" aria-label="Navegação principal">
  <div class="nav-brand"><img class="nav-logo" src="m7-logo.png" width="42" height="42" alt="Logo G-360 Gestão Integrada"><div><b>G-360</b><small>Gestão Integrada</small></div></div>
@@ -2949,7 +2951,7 @@ $("onb-card").onclick=e=>{const g=e.target.closest("[data-go]");if(g)return go(g
 // Suporte
 const supMsg=()=>"Olá! Preciso de ajuda com o Gilberto ERP.\nVersão: "+APP_VERSION+"\nLoja: "+(S.shop||"não informada")+"\nAparelho: "+navigator.userAgent.slice(0,90);
 function supSync(){$("sup-wa").style.display=M7_SUPPORT_WHATS?"block":"none"}
-$("app-ver").textContent="Gestão Comercial • Desenvolvido por Gilberto Barbosa";
+$("app-ver").textContent="G-360 — Gestão Integrada\nDesenvolvido por Gilberto Barbosa";$("app-ver").style.whiteSpace="pre-line";
 $("sup-wa").onclick=()=>{if(!M7_SUPPORT_WHATS)return toast("Suporte ainda não configurado.");open("https://wa.me/"+M7_SUPPORT_WHATS+"?text="+encodeURIComponent(supMsg()),"_blank","noopener,noreferrer")};
 $("sup-terms").onclick=()=>openTerms(false);
 
