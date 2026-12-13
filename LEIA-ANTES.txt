@@ -1,15 +1,43 @@
-ATUALIZAÇÃO SOMENTE DE CORES — G-360
+AVISO (atualizado em 13/12/2026): NÃO rode company_team.sql. A equipe da empresa já está instalada no Supabase
+(company_invites, company_audit_log, has_company_role e as funções company_*_v1), em versão mais nova que o arquivo.
+Rodá-lo sobrescreveria essas funções por versões antigas que quebram com o enum company_role.
+Ignore as instruções antigas abaixo sobre company_team.sql.
 
-Este pacote contém somente o arquivo g360-cores.css.
-Não substitui index.html, manifest.json, JavaScript, banco de dados ou outros módulos.
+Gilberto ERP — LOGIN PROFISSIONAL (v66)
 
-INSTALAÇÃO:
-1. Faça backup do index.html atual.
-2. Envie g360-cores.css para a mesma pasta onde está o index.html.
-3. No index.html ATUAL do seu sistema, dentro de <head>, antes de </head>, acrescente esta linha:
+TELA DE ENTRADA
+- Mensagens de erro/sucesso coloridas, campos com destaque vermelho quando inválidos.
+- Bloqueio temporário de 60s após 5 senhas erradas, com contagem regressiva e aviso de tentativas restantes.
+- Novo: "Receber link de acesso por e-mail" (entrar sem senha).
+- Recuperar senha com intervalo de 60s entre envios (evita spam).
+- E-mail normalizado (minúsculas), Enter no e-mail vai para a senha, aviso de Caps Lock, aviso de falta de internet.
+- Corrigida possível corrida que deixava a tela de login aberta com sessão já ativa.
 
-<link rel="stylesheet" href="./g360-cores.css">
+CADASTRO
+- Medidor de força da senha, regra: mín. 8 caracteres com letras e números, bloqueio de senhas comuns.
+- Olho para mostrar/ocultar senha e confirmação, aviso em tempo real se as senhas conferem.
+- Aceite obrigatório dos Termos/Privacidade (abre os termos do app); data do aceite gravada no cadastro (accepted_terms_at).
+- Texto técnico ("Supabase Auth") trocado por mensagem amigável ao cliente.
+- Ao ocultar o login para criar conta, os rótulos também somem (antes sobravam "E-mail" e "Senha").
 
-4. Publique os arquivos. Não substitua o index.html pelo arquivo de outro pacote.
+MINHA CONTA > SEGURANÇA
+- Sair automaticamente após inatividade (opcional: 15 min, 30 min, 1 h, 2 h; padrão Nunca).
+- Botão "Sair de todos os aparelhos".
+- Alterar senha também usa o medidor e as novas regras.
 
-Assim, as alterações funcionais e atualizações existentes no index.html atual são preservadas; somente a camada visual de cores é carregada por esta folha de estilos.
+NOVO NA v66
+- Verificação em duas etapas (TOTP): ativar/desativar em Segurança. No login, a conta com 2FA pede o código de 6 números.
+  ATENÇÃO: o Supabase não gera códigos de recuperação; o app orienta guardar a chave secreta. Se o cliente perder o celular
+  e a chave, remova o fator dele em Authentication > Users no painel do Supabase.
+  A trava é feita na tela do app. Para exigir 2FA também no banco, crie policies RLS com (auth.jwt()->>'aal')='aal2'.
+- Entrar com Google: botão na tela de entrada. Ative o provedor Google em Authentication > Providers (Client ID/Secret do Google Cloud)
+  e libere o domínio em Redirect URLs. Sem isso o botão mostra "ainda não está ativada".
+- Equipe da empresa (Segurança): dono/administrador convida por e-mail, troca a função e desativa usuários.
+  (OBSOLETO: não rode company_team.sql, veja o aviso no topo.)
+- Corrigido: ao criar conta, os campos do login agora realmente somem.
+
+REQUISITOS NO SUPABASE
+- Link por e-mail: o template "Magic Link" precisa estar ativo (Authentication > Email Templates) e a Redirect URL do domínio liberada.
+- "Sair de todos os aparelhos" usa signOut global (já suportado pelo Supabase).
+
+Substitua index.html, sw.js e LEIA-ANTES.txt (e rode company_team.sql) na pasta m7-erp-main e publique (cache v66).

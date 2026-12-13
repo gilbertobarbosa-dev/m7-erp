@@ -1,3 +1,14 @@
+-- ============================================================================
+-- OBSOLETO — NÃO EXECUTAR (verificado em 13/12/2026 contra o projeto M7-ERP)
+-- O banco já tem a gestão de equipe instalada em versão mais nova: tabelas
+-- company_invites e company_audit_log, função has_company_role, limite de usuários
+-- por plano e claim_company_invites_v1 (a que o app chama).
+-- Rodar este arquivo SOBRESCREVERIA company_list_members_v1, company_invite_member_v1,
+-- company_set_member_role_v1 e company_set_member_status_v1 por versões antigas que
+-- falham com a coluna role (tipo enum company_role) e perdem auditoria e limite do plano.
+-- Mantido só como histórico. Não renomear: o vercel.json só bloqueia este nome.
+-- ============================================================================
+
 -- Gilberto ERP — Equipe da empresa (convites e permissões feitos pelo dono/administrador)
 -- Rode no Supabase: SQL Editor > New query > cole tudo > Run.
 -- ATENÇÃO: teste primeiro em um projeto de homologação. Este arquivo assume que existe
