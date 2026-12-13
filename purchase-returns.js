@@ -1,4 +1,4 @@
-/* M7 ERP Etapa 20A: devoluções vinculadas a recebimentos, com crédito auditável. */
+/* Gilberto ERP Etapa 20A: devoluções vinculadas a recebimentos, com crédito auditável. */
 (() => {
   if (typeof sb === "undefined" || typeof S === "undefined") return;
   const $r = id => document.getElementById(id);

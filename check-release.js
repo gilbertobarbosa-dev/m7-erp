@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* M7 — verificação de release. Roda no build da Vercel (e pode rodar no PC: node check-release.js).
+/* Gilberto ERP — verificação de release. Roda no build da Vercel (e pode rodar no PC: node check-release.js).
    Se algo estiver quebrado/incompleto, o build FALHA e a Vercel mantém no ar a versão anterior boa.
    Sem dependências. */
 "use strict";

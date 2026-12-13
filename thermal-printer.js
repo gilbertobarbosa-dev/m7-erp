@@ -1,4 +1,4 @@
-/* M7 ERP — Integração de impressão térmica (cupom não fiscal, ESC/POS).
+/* Gilberto ERP — Integração de impressão térmica (cupom não fiscal, ESC/POS).
    Conexões: navegador/driver do sistema, USB (WebUSB), Bluetooth BLE (Web Bluetooth),
    Serial / Bluetooth clássico (Web Serial) e Rede/IP (via ponte local m7-print-bridge).
    Depende do núcleo carregado antes: S, $, R, D, esc, save, toast. */

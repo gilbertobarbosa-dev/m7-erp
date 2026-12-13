@@ -1,4 +1,4 @@
-/* Cadastro de notas fiscais e relatório contábil — armazenamento local do M7, sem integração SEFAZ. */
+/* Cadastro de notas fiscais e relatório contábil — armazenamento local do Gilberto ERP, sem integração SEFAZ. */
 (() => {
   "use strict";
   if (typeof S === "undefined") return;

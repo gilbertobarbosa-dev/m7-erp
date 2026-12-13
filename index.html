@@ -16,6 +16,7 @@
 <style id="m7-splash-css">
 #m7-splash{position:fixed;inset:0;z-index:5000;background:#0A1128;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:26px;transition:opacity .3s ease}
 #m7-splash.out{opacity:0;pointer-events:none}
+img.header-logo,img.nav-logo{width:42px;height:42px;max-width:100%;object-fit:contain;flex:none}
 #m7-splash svg{width:min(34vw,132px);height:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35));animation:m7sp 1.6s ease-in-out infinite}
 #m7-splash i{display:block;width:92px;height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
 #m7-splash i:after{content:"";position:absolute;inset:0;width:40%;background:#FCA419;border-radius:4px;animation:m7sb 1.1s ease-in-out infinite}
@@ -82,7 +83,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;display:none;z-index:9}
 @media print{body.pr main,body.pr footer{display:none!important}dialog{border:0!important}header,#nav,#nav-backdrop,.noprint,.tab:not(#t-rel),footer{display:none!important}.tab#t-rel{display:block!important}body{background:#fff;padding:0}.card{break-inside:avoid}}
 
-/* M7 corporate header refresh */
+/* Gilberto ERP corporate header refresh */
 #m7-login-gate .gate-intro{position:relative;padding:clamp(20px,4vw,38px);background:linear-gradient(150deg,#103e32,#17634c 58%,#0d342b);color:#fff;align-items:center;text-align:center;gap:12px}
 #m7-login-gate .gate-topbar{width:100%;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid #ffffff30;border-radius:16px;background:#ffffff0d;color:#e5f5eb;font-size:13px}
 #m7-login-gate .gate-topbar a{color:#e5f5eb;text-decoration:none;font-weight:700}
@@ -97,7 +98,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
 #m7-login-gate .gate-demo small{color:#d5ebdf} #m7-login-gate .gate-demo b{color:#fff}
 #m7-login-gate .gate-praise{font-weight:850;letter-spacing:.12em;color:#fff;font-size:12px;margin-top:4px}
 @media(max-width:700px){#m7-login-gate .gate-intro{padding:14px 12px;gap:8px}#m7-login-gate .gate-topbar{padding:8px 9px;gap:5px;font-size:11px}#m7-login-gate .gate-mark{width:54px;height:54px;border-radius:16px;font-size:23px;margin:2px auto}#m7-login-gate .gate-intro h1{font-size:21px}#m7-login-gate .gate-benefits{gap:5px}#m7-login-gate .gate-praise{font-size:10px}}
-/* M7 login panel visual refresh (keeps existing auth behavior) */
+/* Gilberto ERP login panel visual refresh (keeps existing auth behavior) */
 #a-conexao{position:relative;overflow:hidden;border-radius:22px;padding:clamp(18px,3vw,30px);border:1px solid color-mix(in srgb,var(--g) 28%,var(--bd));box-shadow:0 14px 36px #0000000d}
 #a-conexao>h2{font-size:22px;letter-spacing:-.35px;margin:2px 0 8px}
 #a-conexao>p:first-of-type{font-size:14px;line-height:1.65;max-width:720px;margin:0 0 18px}
@@ -112,7 +113,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
 #a-conexao .row2{gap:10px}
 @media(max-width:520px){#a-conexao{padding:16px;border-radius:17px}#a-conexao .row2{flex-direction:column}#a-conexao .row2 button{width:100%}}
 
-/* M7 ERP welcome/login gate - visual layer only */
+/* Gilberto ERP welcome/login gate - visual layer only */
 #m7-login-gate{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at top left,color-mix(in srgb,var(--g) 22%,var(--bg)),var(--bg) 62%);overflow:auto}
 #m7-login-gate.show{display:flex}
 #m7-login-gate .gate-shell{width:min(100%,980px);display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;border:1px solid color-mix(in srgb,var(--g) 22%,var(--bd));border-radius:26px;background:var(--card);box-shadow:0 24px 70px #0002}
@@ -160,7 +161,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
 #m7-login-gate .gate-mark{margin-left:auto;margin-right:auto}
 @media(max-width:700px){#m7-login-gate .gate-mark{width:54px;height:54px;border-radius:16px;font-size:23px;margin:2px auto}#m7-login-gate .gate-topbar{font-size:10px;line-height:1.5}#m7-login-gate .gate-praise{font-size:10px}}
 
-/* M7 corporate header contrast refinement */
+/* Gilberto ERP corporate header contrast refinement */
 #m7-login-gate .gate-intro{position:relative;background:linear-gradient(145deg,#073f2d 0%,#087447 52%,#0b5b3e 100%);color:#fff}
 #m7-login-gate .gate-topbar{width:100%;box-sizing:border-box;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px 13px;padding:15px 18px;margin:0 0 5px;border:1px solid rgba(255,255,255,.34);border-radius:16px;background:linear-gradient(105deg,#062f23,#0c6845);color:#fff;box-shadow:0 9px 24px rgba(0,0,0,.22);font-size:clamp(12px,1.5vw,14px);font-weight:750;line-height:1.5;text-align:center}
 #m7-login-gate .gate-topbar strong{color:#fff;font-size:clamp(14px,1.8vw,17px);font-weight:900;letter-spacing:.055em;text-shadow:0 1px 2px rgba(0,0,0,.28)}
@@ -180,7 +181,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
 @media(max-width:700px){#m7-login-gate .gate-topbar{gap:7px;padding:11px 9px;margin-bottom:4px;border-radius:13px;font-size:11px}#m7-login-gate .gate-topbar strong{width:100%;font-size:14px}#m7-login-gate .gate-topbar span{display:none}#m7-login-gate .gate-topbar a{padding:6px 9px;font-size:10px}#m7-login-gate .gate-praise{font-size:11px;padding:9px 8px;letter-spacing:.09em}}
 
 
-/* M7 Design System — camada visual compartilhada, sem alterar IDs ou fluxos JS. */
+/* Gilberto ERP Design System — camada visual compartilhada, sem alterar IDs ou fluxos JS. */
 :root{
   --m7-navy:#0A1128;--m7-navy-2:#0F1B3D;--m7-blue:#0B6FC4;--m7-cyan:#FCA419;
   --bg:#F3F7FC;--card:#FFFFFF;--tx:#18243A;--mu:#64748B;--bd:#DCE5F0;
@@ -269,7 +270,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 <div id="m7-login-gate" aria-modal="true" role="dialog" aria-label="Acesso ao Gilberto ERP">
  <div class="gate-shell">
   <section class="gate-intro">
-   <div class="gate-topbar" aria-label="Identificação e contato"><strong>GILBERTO ERP · GESTÃO COMERCIAL</strong><div class="gate-contact"><a href="mailto:suporte@m7tech.app.br">suporte@m7tech.app.br</a><a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">WhatsApp (48) 99163-7371</a></div></div>
+   <div class="gate-topbar" aria-label="Identificação e contato"><strong>GILBERTO ERP · GESTÃO COMERCIAL</strong><div class="gate-contact"><a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">WhatsApp (48) 99163-7371</a></div></div>
    <div class="gate-praise">DEUS SEJA LOUVADO</div>
   </section>
   <section class="gate-form">
@@ -306,7 +307,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
  </div>
 </div>
 
-<header><button id="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button><div class="brand"><img class="header-logo" src="m7-logo.png" alt="Logo Gilberto ERP"><div class="brand-text"><b>Gilberto ERP</b><small>Gestão comercial</small></div></div><button class="sm gh" id="theme" aria-label="Alternar tema">🌓</button></header>
+<header><button id="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button><div class="brand"><img class="header-logo" src="m7-logo.png" width="42" height="42" alt="Logo Gilberto ERP"><div class="brand-text"><b>Gilberto ERP</b><small>Gestão comercial</small></div></div><button class="sm gh" id="theme" aria-label="Alternar tema">🌓</button></header>
 <div id="trial-bar" class="noprint" role="status" hidden></div>
 <div id="tenant-loading"><div style="font-size:38px">🔐</div><h2>Validando empresa</h2><p class="k" id="tenant-loading-msg">Aguarde enquanto carregamos os dados da conta correta…</p><button id="tenant-logout" type="button" class="gh">Sair da conta</button></div>
 <main>
@@ -462,7 +463,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
  <div class="card" id="a-conexao"><h2>Minha conta</h2><p class="k">E-mail, empresa, função, sincronização e saída da conta.</p><p id="sb-status" class="k">Verificando disponibilidade da conexão…</p><button class="gh" id="sb-logout" type="button">Sair</button></div><p id="sb-user" class="k">Não conectado</p><div class="row2"><button id="sb-sync" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar clientes">Sincronizar clientes</button><button id="sb-sync-products" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar o catálogo">Sincronizar produtos</button></div><p id="sb-sync-status" class="k">Entre na sua conta para enviar seus clientes para a nuvem.</p><p id="sb-product-sync-status" class="k">Entre na sua conta para enviar seus produtos para a nuvem.</p><div class="row2"><button id="sb-sync-expenses" type="button" class="gh" disabled>Sincronizar despesas</button></div><p id="sb-expense-sync-status" class="k">As despesas antigas só serão enviadas quando você solicitar a sincronização.</p></div>
  <div class="card" id="master-card" style="display:none"><h2>Administração da plataforma</h2><p class="k">Área exclusiva do administrador do sistema: cadastre e gerencie os comércios clientes.</p><div class="row2"><button class="gh" id="mc-refresh" type="button">Atualizar lista</button><button id="mc-new" type="button">+ Novo comércio</button></div><label for="mc-filter">Mostrar</label><select id="mc-filter"><option value="live">Ativas e suspensas</option><option value="closed">Inativas / removidas</option><option value="all">Todas</option></select><div id="mc-last" style="margin-top:8px"></div><div id="mc-list"></div></div>
  <div class="card" id="wipe-card"><h2>Resetar sistema</h2><p class="k" id="wipe-note"></p><div class="row2" id="wipe-btns"><button class="gh" id="wipe-hist" type="button">Apagar histórico</button><button class="red" id="wipe-all" type="button">Resetar tudo</button></div></div>
- <div class="card" id="a-suporte"><h2>Suporte e contato</h2><p class="k" id="app-ver"></p><p style="margin:8px 0"><b>E-mail:</b> <a href="mailto:suporte@m7tech.app.br" id="sup-link">suporte@m7tech.app.br</a></p><p style="margin:8px 0"><b>WhatsApp:</b> <a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">(48) 99163-7371</a></p><div class="row2"><button id="sup-wa" type="button">💬 Falar com o suporte no WhatsApp</button><button class="gh" id="sup-terms" type="button">Termos e Privacidade</button></div></div>
+ <div class="card" id="a-suporte"><h2>Suporte e contato</h2><p class="k" id="app-ver"></p><p style="margin:8px 0"><b>WhatsApp:</b> <a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">(48) 99163-7371</a></p><div class="row2"><button id="sup-wa" type="button">💬 Falar com o suporte no WhatsApp</button><button class="gh" id="sup-terms" type="button">Termos e Privacidade</button></div></div>
 </section>
  <section class="tab" id="t-seg">
  <div class="card" id="a-senha"><h2>Senha e autenticação</h2><p class="k">Altere a senha da conta ou receba por e-mail o link para criar uma nova. Para recuperar, use o e-mail da sua conta em <b>Minha conta</b>.</p><div class="row2"><button class="gh" id="sb-forgot" type="button">Esqueci minha senha</button><button class="gh" id="sb-chpw" type="button">Alterar senha</button></div></div>
@@ -477,7 +478,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 <footer class="noprint"><div class="footer-inner footer-backup-only"><p class="footer-sign">Gestão Comercial • Desenvolvido por Gilberto Barbosa</p><div class="row2 bk footer-backup" style="max-width:420px;margin:0"><button class="sm gh" id="bk-copy">Copiar backup</button><button class="sm gh" id="bk-load">Restaurar backup</button></div></div></footer>
 <div id="nav-backdrop" aria-hidden="true"></div>
 <nav id="nav" aria-label="Navegação principal">
- <div class="nav-brand"><img class="nav-logo" src="m7-logo.png" alt="Logo Gilberto ERP"><div><b>Gilberto ERP</b><small>Gestão Comercial</small></div></div>
+ <div class="nav-brand"><img class="nav-logo" src="m7-logo.png" width="42" height="42" alt="Logo Gilberto ERP"><div><b>Gilberto ERP</b><small>Gestão Comercial</small></div></div>
  <div class="nav-grp" data-grp="0"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Visão geral<i>▾</i></div><div class="nav-items"><button data-go="res"><span>📊</span>Resumo</button></div></div>
  <div class="nav-grp" data-grp="1"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Vendas<i>▾</i></div><div class="nav-items"><button data-go="ent" data-scroll="a-venda"><span>💰</span>Nova venda</button><button data-go="rec"><span>⏳</span>Fiados e recebimentos</button><button data-go="orc"><span>🧾</span>Orçamentos e encomendas</button></div></div>
  <div class="nav-grp" data-grp="2"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Compras<i>▾</i></div><div class="nav-items"><button data-go="comp" data-scroll="sup-box"><span>🏭</span>Fornecedores</button><button data-go="comp" data-scroll="a-pedido"><span>🛒</span>Novo pedido</button><button data-go="comp" data-scroll="a-recebimentos"><span>📦</span>Pedidos e recebimentos</button><button data-go="comp" data-scroll="a-pagar"><span>💳</span>Contas a pagar</button><button data-go="comp" data-scroll="a-devolucoes"><span>↩️</span>Devoluções</button></div></div>
@@ -572,7 +573,7 @@ if(window.supabase?.createClient){
 document.addEventListener("DOMContentLoaded",()=>{
  const login=document.getElementById("sb-login"),logout=document.getElementById("sb-logout");
  
-// Tela de entrada M7: login, link por e-mail, recuperação e cadastro (usa Supabase Auth).
+// Tela de entrada do Gilberto ERP: login, link por e-mail, recuperação e cadastro (usa Supabase Auth).
 (()=>{
  const gate=document.getElementById('m7-login-gate');if(!gate)return;
  const g=id=>document.getElementById(id);
@@ -782,7 +783,7 @@ function normalizeState(){
  if(S.pendingReceipt!==undefined&&(!S.pendingReceipt||typeof S.pendingReceipt!=="object"||!S.pendingReceipt.payload||!S.pendingReceipt.receivable_id))delete S.pendingReceipt;
 }
 S=readLocalState(activeStorageKey); normalizeState();
-const save=()=>{try{localStorage.setItem(activeStorageKey,JSON.stringify(S));}catch(e){console.error("Falha ao salvar os dados locais do M7",e);toast("Não foi possível salvar. Verifique o espaço do aparelho.");}};
+const save=()=>{try{localStorage.setItem(activeStorageKey,JSON.stringify(S));}catch(e){console.error("Falha ao salvar os dados locais do Gilberto ERP",e);toast("Não foi possível salvar. Verifique o espaço do aparelho.");}};
 let storageSwitchToken=0;
 function activateGuestStorage(){
  const productSyncButton=document.getElementById("sb-sync-products");if(productSyncButton)productSyncButton.disabled=true;const expenseSyncButton=document.getElementById("sb-sync-expenses");if(expenseSyncButton)expenseSyncButton.disabled=true;const cashCloseButton=document.getElementById("cx-save-remote");if(cashCloseButton)cashCloseButton.disabled=true;
@@ -1107,7 +1108,7 @@ async function syncProducts(){
      if(!Number.isFinite(target)||target<0||Math.round(target*1000)!==target*1000)throw Error("Saldo de estoque desejado inválido para "+name+".");
      if(target!==Number(remote.current_stock)){
       p._stock_operation_id=p._stock_operation_id||crypto.randomUUID();save();
-      await stockRpc(companyId,remoteId,"adjustment",target,p._stock_operation_id,"Ajuste de saldo pelo cadastro do M7 ERP");movements++;
+      await stockRpc(companyId,remoteId,"adjustment",target,p._stock_operation_id,"Ajuste de saldo pelo cadastro do Gilberto ERP");movements++;
      }
      p.stock=target;delete p._stock_target;delete p._stock_operation_id;
     }
@@ -3126,7 +3127,7 @@ $("est-csv").onclick=()=>{const rows=estRows();if(!rows.length)return toast("Nã
 function trialHide(){const b=$("trial-bar");if(b){b.hidden=true;b.className="noprint";b.textContent=""}const block=$("m7-trial-block");if(block)block.classList.remove("show")}
 function trialBlockShow(suspended,reason,sub){
  let block=$("m7-trial-block");if(!block){block=document.createElement("section");block.id="m7-trial-block";block.setAttribute("role","dialog");block.setAttribute("aria-modal","true");block.setAttribute("aria-labelledby","m7-trial-block-title");document.body.appendChild(block)}
- block.textContent="";const card=document.createElement("div");card.className="trial-block-card";const title=document.createElement("h2");title.id="m7-trial-block-title";title.textContent=suspended?"Empresa temporariamente suspensa":(sub?"Assinatura vencida":"Período de teste encerrado");const description=document.createElement("p");description.textContent=suspended?(reason?"Motivo: "+String(reason):"O acesso da empresa está suspenso. Entre em contato com o suporte para regularizar."):(sub?"Sua assinatura venceu e o prazo de tolerância terminou. Fale com o Gilberto pelo WhatsApp para renovar e voltar a usar o sistema.":"Seu teste grátis de 15 dias terminou. Fale com o Gilberto pelo WhatsApp para ativar sua assinatura e continuar usando.");const actions=document.createElement("div");actions.className="trial-block-actions";const whatsapp=document.createElement("a");whatsapp.href="https://wa.me/5548991637371?text=Ol%C3%A1%2C%20quero%20"+(sub?"renovar":"ativar")+"%20minha%20assinatura%20do%20M7%20ERP";whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";whatsapp.textContent=suspended?"Falar pelo WhatsApp":(sub?"Renovar minha assinatura":"Ativar minha assinatura");const support=document.createElement("a");support.href="mailto:suporte@m7tech.app.br";support.target="_blank";support.rel="noopener noreferrer";support.textContent="Acessar suporte";const logoutButton=document.createElement("button");logoutButton.type="button";logoutButton.id="m7-trial-block-logout";logoutButton.textContent="Sair da conta";logoutButton.onclick=async()=>{logoutButton.disabled=true;try{if(sb)await sb.auth.signOut()}finally{logoutButton.disabled=false}};card.append(title,description,actions);actions.append(whatsapp,support,logoutButton);block.append(card);block.classList.add("show");
+ block.textContent="";const card=document.createElement("div");card.className="trial-block-card";const title=document.createElement("h2");title.id="m7-trial-block-title";title.textContent=suspended?"Empresa temporariamente suspensa":(sub?"Assinatura vencida":"Período de teste encerrado");const description=document.createElement("p");description.textContent=suspended?(reason?"Motivo: "+String(reason):"O acesso da empresa está suspenso. Entre em contato com o suporte para regularizar."):(sub?"Sua assinatura venceu e o prazo de tolerância terminou. Fale com o Gilberto pelo WhatsApp para renovar e voltar a usar o sistema.":"Seu teste grátis de 15 dias terminou. Fale com o Gilberto pelo WhatsApp para ativar sua assinatura e continuar usando.");const actions=document.createElement("div");actions.className="trial-block-actions";const whatsapp=document.createElement("a");whatsapp.href="https://wa.me/5548991637371?text=Ol%C3%A1%2C%20quero%20"+(sub?"renovar":"ativar")+"%20minha%20assinatura%20do%20Gilberto%20ERP";whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";whatsapp.textContent=suspended?"Falar pelo WhatsApp":(sub?"Renovar minha assinatura":"Ativar minha assinatura");const logoutButton=document.createElement("button");logoutButton.type="button";logoutButton.id="m7-trial-block-logout";logoutButton.textContent="Sair da conta";logoutButton.onclick=async()=>{logoutButton.disabled=true;try{if(sb)await sb.auth.signOut()}finally{logoutButton.disabled=false}};card.append(title,description,actions);actions.append(whatsapp,logoutButton);block.append(card);block.classList.add("show");
 }
 async function trialSync(){
  const b=$("trial-bar");if(!b||!sb)return;
@@ -3205,7 +3206,7 @@ $("wipe-ok").onclick=async()=>{
    try{await refreshRemoteSalesLedger(companyId)}catch(e){console.warn("Atualização após reset",e)}
   }
   toast(WIPE_MODE==="all"?"Sistema resetado com sucesso.":"Histórico operacional apagado.");
- }catch(e){console.error("Falha no reset do M7",e);const msg="Reset não concluído: "+wipeErrText(e);wipeErr(msg);toast(msg);}
+ }catch(e){console.error("Falha no reset do Gilberto ERP",e);const msg="Reset não concluído: "+wipeErrText(e);wipeErr(msg);toast(msg);}
  finally{wipeRunning=false;$("wipe-ok").textContent=isCompanyWorkspace()?"Resetar no servidor":"Apagar definitivamente";$("wipe-ok").disabled=$("wipe-in").value.trim().toUpperCase()!=="APAGAR";}
 };
 wipeSync();
@@ -3271,7 +3272,7 @@ $("oq-clear").onclick=oqClear;
 $("oq-save").onclick=()=>{if(!OQ_CART.length)return toast("Adicione ao menos um produto ou serviço.");const clientId=$("oq-client").value,client=S.cl.find(x=>String(x.id)===clientId),name=$("oq-name").value.trim()||(client&&client.name)||"Cliente avulso";const items=OQ_CART.map(x=>({...x}));const total=items.reduce((a,x)=>a+x.qty*x.price,0);const type=$("oq-type").value;const rec={id:oqId(),number:"GE-"+String(Date.now()).slice(-8),type,client_id:clientId||null,client_name:name,contact:$("oq-contact").value.trim(),items,total,notes:$("oq-notes").value.trim(),status:"draft",created_at:new Date().toISOString()};S.quotes=S.quotes||[];S.quotes.push(rec);save();oqRenderList();$("oq-status").textContent=(type==="order"?"Encomenda":"Orçamento")+" salvo com sucesso.";oqClear();toast("Registro salvo.");};
 $("oq-filter-type").onchange=oqRenderList;$("oq-filter-status").onchange=oqRenderList;
 $("oq-list").onclick=e=>{const pr=e.target.closest("[data-oq-print]");if(pr){const x=S.quotes.find(q=>q.id===pr.dataset.oqPrint);if(!x)return;const w=window.open("","_blank");if(!w)return toast("Permita a abertura de janelas para imprimir.");const title=x.type==="order"?"Encomenda":"Orçamento";w.document.write(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>${title} ${esc(x.number)}</title><style>body{font:14px Arial;padding:28px;color:#222}h1{color:#0A1128}table{width:100%;border-collapse:collapse;margin:20px 0}td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}.num{text-align:right}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:20px}.muted{color:#666}
-/* M7 login panel visual refresh (keeps existing auth behavior) */
+/* Gilberto ERP login panel visual refresh (keeps existing auth behavior) */
 #a-conexao{position:relative;overflow:hidden;border-radius:22px;padding:clamp(18px,3vw,30px);border:1px solid color-mix(in srgb,var(--g) 28%,var(--bd));box-shadow:0 14px 36px #0000000d}
 #a-conexao>h2{font-size:22px;letter-spacing:-.35px;margin:2px 0 8px}
 #a-conexao>p:first-of-type{font-size:14px;line-height:1.65;max-width:720px;margin:0 0 18px}

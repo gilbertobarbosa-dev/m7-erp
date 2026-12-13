@@ -1,4 +1,4 @@
--- M7 ERP — Equipe da empresa (convites e permissões feitos pelo dono/administrador)
+-- Gilberto ERP — Equipe da empresa (convites e permissões feitos pelo dono/administrador)
 -- Rode no Supabase: SQL Editor > New query > cole tudo > Run.
 -- ATENÇÃO: teste primeiro em um projeto de homologação. Este arquivo assume que existe
 -- public.company_memberships(company_id uuid, user_id uuid, role text, status text).

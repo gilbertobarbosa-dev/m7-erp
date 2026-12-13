@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* M7 print bridge — ponte local para impressoras térmicas de rede (TCP 9100 / RAW).
-   Navegadores não abrem sockets TCP; esta ponte recebe os bytes ESC/POS do M7 ERP e os repassa à impressora.
+/* Gilberto ERP print bridge — ponte local para impressoras térmicas de rede (TCP 9100 / RAW).
+   Navegadores não abrem sockets TCP; esta ponte recebe os bytes ESC/POS do Gilberto ERP e os repassa à impressora.
    Sem dependências: apenas Node.js 16+.  Uso:  node server.js
    Variáveis opcionais:
      BRIDGE_PORT=9101              porta local da ponte
@@ -76,6 +76,6 @@ http.createServer((req, res) => {
   }
   json(res, 404, { ok: false, error: "Rota não encontrada." });
 }).listen(PORT, "127.0.0.1", () => {
-  console.log("M7 print bridge v" + VERSION + " ativa em http://127.0.0.1:" + PORT);
+  console.log("Gilberto ERP print bridge v" + VERSION + " ativa em http://127.0.0.1:" + PORT);
   console.log("Origens autorizadas: " + ORIGINS.join(", "));
 });

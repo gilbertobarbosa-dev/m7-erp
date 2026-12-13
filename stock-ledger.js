@@ -1,4 +1,4 @@
-/* Etapa 17: livro de estoque remoto, imutável e paginado. Depende do núcleo M7 carregado antes. */
+/* Etapa 17: livro de estoque remoto, imutável e paginado. Depende do núcleo do Gilberto ERP carregado antes. */
 (() => {
   if (typeof sb === "undefined" || typeof S === "undefined") return;
   S.stock_pending = Array.isArray(S.stock_pending) ? S.stock_pending : [];
