@@ -16,6 +16,7 @@
 <style id="m7-splash-css">
 #m7-splash{position:fixed;inset:0;z-index:5000;background:#0A1128;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:26px;transition:opacity .3s ease}
 #m7-splash.out{opacity:0;pointer-events:none}
+#sb-sync-status:empty,#sb-product-sync-status:empty{display:none}
 img.header-logo,img.nav-logo{width:42px;height:42px;max-width:100%;object-fit:contain;flex:none}
 #m7-splash svg{width:min(34vw,132px);height:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35));animation:m7sp 1.6s ease-in-out infinite}
 #m7-splash i{display:block;width:92px;height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
@@ -460,7 +461,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
  <div class="card" id="a-produtos"><h2>Produtos</h2><div class="f2"><div><label for="pr-n">Nome</label><input id="pr-n"></div><div><label for="pr-p">Preço (R$)</label><input id="pr-p" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></div></div><div class="f2"><div><label for="pr-unit">Unidade</label><select id="pr-unit"><option>UN</option><option>KG</option><option>G</option><option>L</option><option>ML</option><option>M</option><option>CX</option><option>PCT</option><option>DZ</option></select></div><div><label for="pr-s">Estoque inicial (opcional)</label><input id="pr-s" type="number" min="0" step="any" inputmode="decimal" placeholder="0"><p class="k" id="pr-stock-help"></p></div></div><details class="mais" id="pr-more"><summary>Mais opções <small>(código, custo, categoria…)</small></summary><div class="f2"><div><label for="pr-sku">Código / SKU</label><input id="pr-sku" maxlength="40" autocomplete="off" autocapitalize="characters"></div><div><label for="pr-bar">Código de barras</label><input id="pr-bar" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="Só números"></div></div><div class="f2"><div><label for="pr-c">Custo (R$)</label><input id="pr-c" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"><p class="k" id="pr-cost-help">Para produto remoto, o custo é atualizado pelo recebimento de compras.</p></div><div><label for="pr-min">Estoque mínimo</label><input id="pr-min" type="number" min="0" step="any" inputmode="decimal" placeholder="Vazio ou 0 = padrão (3)"></div></div><div class="f2"><div><label for="pr-cat">Categoria</label><select id="pr-cat"></select></div><div><label for="pr-desc">Descrição</label><input id="pr-desc" maxlength="120"></div></div></details><p class="k" id="pr-margin" aria-live="polite"></p><div class="row2"><button id="pr-add">Adicionar produto</button><button class="gh" id="pr-cancel" style="display:none">Cancelar</button></div><button class="gh" id="imp-open" type="button" style="margin-top:10px;width:100%">📥 Importar produtos de uma planilha (CSV)</button><input id="pr-q" type="search" autocomplete="off" placeholder="Buscar produto por nome ou código" style="margin-top:10px"><div id="pr-list"></div></div>
  </section>
  <section class="tab" id="t-sis">
- <div class="card" id="a-conexao"><h2>Minha conta</h2><p class="k">E-mail, empresa, função, sincronização e saída da conta.</p><p id="sb-status" class="k">Verificando disponibilidade da conexão…</p><button class="gh" id="sb-logout" type="button">Sair</button></div><p id="sb-user" class="k">Não conectado</p><div class="row2"><button id="sb-sync" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar clientes">Sincronizar clientes</button><button id="sb-sync-products" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar o catálogo">Sincronizar produtos</button></div><p id="sb-sync-status" class="k">Entre na sua conta para enviar seus clientes para a nuvem.</p><p id="sb-product-sync-status" class="k">Entre na sua conta para enviar seus produtos para a nuvem.</p><div class="row2"><button id="sb-sync-expenses" type="button" class="gh" disabled>Sincronizar despesas</button></div><p id="sb-expense-sync-status" class="k">As despesas antigas só serão enviadas quando você solicitar a sincronização.</p></div>
+ <div class="card" id="a-conexao"><h2>Minha conta</h2><p class="k">E-mail, empresa, função, sincronização e saída da conta.</p><p id="sb-status" class="k">Verificando disponibilidade da conexão…</p><button class="gh" id="sb-logout" type="button">Sair</button></div><p id="sb-user" class="k">Não conectado</p><div class="row2"><button id="sb-sync" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar clientes">Sincronizar clientes</button><button id="sb-sync-products" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar o catálogo">Sincronizar produtos</button></div><p id="sb-sync-status" class="k">Entre na sua conta para enviar clientes, produtos e despesas para a nuvem.</p><p id="sb-product-sync-status" class="k"></p><div class="row2"><button id="sb-sync-expenses" type="button" class="gh" disabled>Sincronizar despesas</button></div><p id="sb-expense-sync-status" class="k">As despesas antigas só serão enviadas quando você solicitar a sincronização.</p></div>
  <div class="card" id="master-card" style="display:none"><h2>Administração da plataforma</h2><p class="k">Área exclusiva do administrador do sistema: cadastre e gerencie os comércios clientes.</p><div class="row2"><button class="gh" id="mc-refresh" type="button">Atualizar lista</button><button id="mc-new" type="button">+ Novo comércio</button></div><label for="mc-filter">Mostrar</label><select id="mc-filter"><option value="live">Ativas e suspensas</option><option value="closed">Inativas / removidas</option><option value="all">Todas</option></select><div id="mc-last" style="margin-top:8px"></div><div id="mc-list"></div></div>
  <div class="card" id="wipe-card"><h2>Resetar sistema</h2><p class="k" id="wipe-note"></p><div class="row2" id="wipe-btns"><button class="gh" id="wipe-hist" type="button">Apagar histórico</button><button class="red" id="wipe-all" type="button">Resetar tudo</button></div></div>
  <div class="card" id="a-suporte"><h2>Suporte e contato</h2><p class="k" id="app-ver"></p><p style="margin:8px 0"><b>WhatsApp:</b> <a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">(48) 99163-7371</a></p><div class="row2"><button id="sup-wa" type="button">💬 Falar com o suporte no WhatsApp</button><button class="gh" id="sup-terms" type="button">Termos e Privacidade</button></div></div>
@@ -518,6 +519,7 @@ let sb=null;
 let activeCompanyRole=null;
 const sbStatus=(msg)=>{const el=document.getElementById("sb-status");if(el)el.textContent=msg};
 const sbUser=(msg)=>{const el=document.getElementById("sb-user");if(el)el.textContent=msg};
+const syncHint=(connected)=>{const a=document.getElementById("sb-sync-status"),b=document.getElementById("sb-product-sync-status");if(a)a.textContent=connected?"":"Entre na sua conta para enviar clientes, produtos e despesas para a nuvem.";if(b)b.textContent=""};
 function authMsg(e){const m=String((e&&e.message)||e||""),st=e&&e.status;
  if(/invalid login credentials|invalid_credentials/i.test(m))return"E-mail ou senha incorretos.";
  if(/email not confirmed/i.test(m))return"Confirme seu e-mail antes de entrar (veja a caixa de entrada e o spam).";
@@ -560,7 +562,7 @@ if(window.supabase?.createClient){
   if(session && event!=="TOKEN_REFRESHED"){
    document.body.classList.add("tenant-switching");
    setTimeout(async()=>{try{await sb.rpc("claim_company_invites_v1")}catch(_){}try{await masterCheck()}catch(_){}activateCompanyStorage(session)},0);
-  }else if(!session){
+  }else if(!session){syncHint(false);
    const productSyncButton=document.getElementById("sb-sync-products");if(productSyncButton)productSyncButton.disabled=true;const expenseSyncButton=document.getElementById("sb-sync-expenses");if(expenseSyncButton)expenseSyncButton.disabled=true;const customerSyncButton=document.getElementById("sb-sync");if(customerSyncButton)customerSyncButton.disabled=true;const cashCloseButton=document.getElementById("cx-save-remote");if(cashCloseButton)cashCloseButton.disabled=true;
    storageSwitchToken++;
    IS_MASTER=false;if(typeof masterSync==="function")masterSync();
@@ -785,7 +787,7 @@ function normalizeState(){
 S=readLocalState(activeStorageKey); normalizeState();
 const save=()=>{try{localStorage.setItem(activeStorageKey,JSON.stringify(S));}catch(e){console.error("Falha ao salvar os dados locais do Gilberto ERP",e);toast("Não foi possível salvar. Verifique o espaço do aparelho.");}};
 let storageSwitchToken=0;
-function activateGuestStorage(){
+function activateGuestStorage(){syncHint(false);
  const productSyncButton=document.getElementById("sb-sync-products");if(productSyncButton)productSyncButton.disabled=true;const expenseSyncButton=document.getElementById("sb-sync-expenses");if(expenseSyncButton)expenseSyncButton.disabled=true;const cashCloseButton=document.getElementById("cx-save-remote");if(cashCloseButton)cashCloseButton.disabled=true;
  activeCompanyRole=null;activeStorageKey=GUEST_STORAGE_KEY;
  S=readLocalState(GUEST_STORAGE_KEY); normalizeState();
@@ -847,7 +849,7 @@ async function activateCompanyStorage(session){
   localStorage.setItem("m7c:last_user_id",user.id);
   document.body.classList.remove("tenant-switching");
   sbUser("Conectado: "+(user.email||"usuário autenticado")+" · dados separados por empresa");
-  sbStatus("Empresa identificada. Armazenamento local isolado por empresa.");
+  sbStatus("Empresa identificada. Armazenamento local isolado por empresa.");syncHint(true);
   const productSyncButton=document.getElementById("sb-sync-products");if(productSyncButton)productSyncButton.disabled=false;const expenseSyncButton=document.getElementById("sb-sync-expenses");if(expenseSyncButton)expenseSyncButton.disabled=false;const customerSyncButton=document.getElementById("sb-sync");if(customerSyncButton)customerSyncButton.disabled=false;const cashCloseButton=document.getElementById("cx-save-remote");if(cashCloseButton)cashCloseButton.disabled=false;
   if(navigator.onLine)setTimeout(async()=>{
    try{if(S.pendingSale)await executePendingRemoteSale();else if(S.pendingReceipt)await executePendingRemoteReceipt();await refreshRemoteSalesLedger(companyId);await loadRemoteCashClosing($("cx-d").value||today(),true);refreshCustStats();}
