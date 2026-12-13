@@ -2946,7 +2946,7 @@ $("onb-card").onclick=e=>{const g=e.target.closest("[data-go]");if(g)return go(g
 // Suporte
 const supMsg=()=>"Olá! Preciso de ajuda com o Gilberto ERP.\nVersão: "+APP_VERSION+"\nLoja: "+(S.shop||"não informada")+"\nAparelho: "+navigator.userAgent.slice(0,90);
 function supSync(){$("sup-wa").style.display=M7_SUPPORT_WHATS?"block":"none"}
-$("app-ver").textContent="Gestão Comercial • Desenvolvido por Gilberto Barbosa";
+$("app-ver").textContent="G-360 — Gestão Integrada\nDesenvolvido por Gilberto Barbosa";$("app-ver").style.whiteSpace="pre-line";
 $("sup-wa").onclick=()=>{if(!M7_SUPPORT_WHATS)return toast("Suporte ainda não configurado.");open("https://wa.me/"+M7_SUPPORT_WHATS+"?text="+encodeURIComponent(supMsg()),"_blank","noopener,noreferrer")};
 $("sup-terms").onclick=()=>openTerms(false);
 
