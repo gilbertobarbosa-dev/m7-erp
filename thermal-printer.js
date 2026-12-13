@@ -1,4 +1,4 @@
-/* Gilberto ERP — Integração de impressão térmica (cupom não fiscal, ESC/POS).
+/* G-360 — Integração de impressão térmica (cupom não fiscal, ESC/POS).
    Conexões: navegador/driver do sistema, USB (WebUSB), Bluetooth BLE (Web Bluetooth),
    Serial / Bluetooth clássico (Web Serial) e Rede/IP (via ponte local m7-print-bridge).
    Depende do núcleo carregado antes: S, $, R, D, esc, save, toast. */
@@ -99,7 +99,7 @@
 
   function companyHeader(doc) {
     const i = info();
-    doc.center(S.shop || "Gilberto ERP", { bold: true, dbl: true });
+    doc.center(S.shop || "G-360", { bold: true, dbl: true });
     if (i.doc) doc.center("CNPJ/CPF: " + i.doc);
     if (i.addr) doc.center(i.addr);
     if (i.phone) doc.center("Tel: " + i.phone);
@@ -155,7 +155,7 @@
     doc.center(info().foot || "Obrigado pela preferência!");
     doc.blank();
     doc.center("Este documento não tem valor fiscal.");
-    doc.center("Gilberto ERP");
+    doc.center("G-360");
     return doc;
   }
 
