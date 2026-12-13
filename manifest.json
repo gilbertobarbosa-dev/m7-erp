@@ -1,7 +1,7 @@
 {
-  "name": "Gilberto ERP · Gestão Comercial",
-  "short_name": "Gilberto ERP",
-  "description": "Gestão comercial integrada.",
+  "name": "G-360 · Gestão Integrada",
+  "short_name": "G-360",
+  "description": "Sistema de gestão integrada.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
