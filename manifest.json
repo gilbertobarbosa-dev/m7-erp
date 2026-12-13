@@ -1,7 +1,7 @@
 {
-  "name": "G-360 — Gestão Integrada",
+  "name": "G-360 · Gestão Comercial",
   "short_name": "G-360",
-  "description": "G-360 — Gestão Integrada.",
+  "description": "Gestão comercial integrada.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
