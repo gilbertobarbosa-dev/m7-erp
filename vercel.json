@@ -2,11 +2,70 @@
   "buildCommand": "node check-release.js",
   "outputDirectory": ".",
   "headers": [
-    { "source": "/(sw.js|index.html|manifest.json)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
-    { "source": "/(.*)\\.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'none'"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        }
+      ]
+    },
+    {
+      "source": "/(sw.js|index.html|manifest.json)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
   ],
   "redirects": [
-    { "source": "/(company_team\\.sql|server\\.js|LEIA-ANTES\\.txt|check-release\\.js|README\\.md|CNAME)", "destination": "/", "permanent": false },
-    { "source": "/(.*)", "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }], "destination": "https://erp.m7tech.app.br/$1", "permanent": false }
+    {
+      "source": "/(company_team\\.sql|server\\.js|LEIA-ANTES\\.txt|check-release\\.js|README\\.md|CNAME)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://erp.m7tech.app.br/$1",
+      "permanent": false
+    }
   ]
 }

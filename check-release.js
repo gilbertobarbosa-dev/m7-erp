@@ -40,7 +40,7 @@ catch (e) { errors.push("manifest.json inválido: " + e.message); }
 
 // 5) avisos (não bloqueiam)
 const av = (html.match(/APP_VERSION\s*=\s*["'](v\d+)["']/) || [])[1];
-if (av && sv && av !== sv) warns.push("APP_VERSION do index.html (" + av + ") difere do cache do sw.js (" + sv + ").");
+if (av && sv && av !== sv) errors.push("APP_VERSION do index.html (" + av + ") difere do cache do sw.js (" + sv + ").");
 for (const f of fs.readdirSync(root).filter(f => f.endsWith(".js") && !["sw.js", "server.js", "check-release.js"].includes(f)))
   if (!scripts.includes(f)) warns.push(f + " está na pasta mas não é carregado pelo index.html.");
 
