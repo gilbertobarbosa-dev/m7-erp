@@ -1,7 +1,7 @@
 {
-  "name": "G-360 — Gestão Integrada",
-  "short_name": "G-360",
-  "description": "G-360 — Gestão Integrada.",
+  "name": "Sistema de Gestão ERP + PDV",
+  "short_name": "Gestão ERP",
+  "description": "Sistema de Gestão ERP + PDV. Desenvolvido por Gilberto Barbosa.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
