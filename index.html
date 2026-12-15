@@ -2921,7 +2921,7 @@ pixLoadFields();if(typeof thermalLoadFields==="function")thermalLoadFields();syn
 
 
 /* ===== Comercial: termos, primeiros passos, suporte, extrato do cliente e planilha CSV ===== */
-const APP_VERSION="v96";let M7_SUPPORT_WHATS="5548991637371";
+const APP_VERSION="v97";let M7_SUPPORT_WHATS="5548991637371";
 const TERMS_KEY="m7:terms:v2";
 const TERMS_HTML=`<h3>Termos de Uso</h3><p><small>Versão 2 · atualizada em dezembro de 2026</small></p>
 <p><b>1. O que é o sistema.</b> Aplicativo de gestão para pequenos comércios (vendas, estoque, fiado, gastos e caixa), fornecido por Gilberto Barbosa.</p>
@@ -3914,6 +3914,20 @@ function mcSubTxt(id){const x=MC_SUBS.get(id),f=d=>d?new Date(d).toLocaleDateStr
 .imp-bar{height:10px;border-radius:99px;background:var(--bd);overflow:hidden;margin:8px 0}
 .imp-bar i{display:block;height:100%;width:0;background:var(--g);transition:width .15s}
 @media(prefers-reduced-motion:reduce){.imp-bar i{transition:none}}
+</style>
+
+<style id="m7-contrast-v97">
+/* v97: contraste técnico — bordas de campos (3:1) e azul/verde no tema escuro (4,5:1) */
+:root{--field-bd:#7B8EA6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--field-bd:#5C7596}}
+:root[data-theme="dark"]{--field-bd:#5C7596}
+input,select,textarea,#m7-login-gate .gate-form input,#a-conexao #sb-email,#a-conexao #sb-pass,#a-conexao #sb-user{border-color:var(--field-bd)}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .b,:root:not([data-theme="light"]) .t-b,:root:not([data-theme="light"]) .imp-tag.upd{color:#7DB9F5}
+:root:not([data-theme="light"]) #m7-trial-block .trial-block-actions a:not(:nth-child(2)){background:#047857}
+}
+:root[data-theme="dark"] .b,:root[data-theme="dark"] .t-b,:root[data-theme="dark"] .imp-tag.upd{color:#7DB9F5}
+:root[data-theme="dark"] #m7-trial-block .trial-block-actions a:not(:nth-child(2)){background:#047857}
 </style>
 
 <script>
