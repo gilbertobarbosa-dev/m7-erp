@@ -7,16 +7,20 @@
      ALLOWED_ORIGINS=https://erp.m7tech.app.br,https://outro.dominio   origens autorizadas a imprimir
      ALLOW_PUBLIC_IPS=1            (não recomendado) permite imprimir em IP fora da rede local
      ALLOWED_PRINTER_PORTS=9100,515  portas de impressora permitidas (padrão: 9100-9109, 515, 631)
-     ALLOW_NO_ORIGIN=1             aceita chamadas sem Origin (apenas para testes com curl) */
+     ALLOW_NO_ORIGIN=1             aceita chamadas sem Origin (apenas para testes com curl)
+     BRIDGE_TOKEN=uma-senha-longa  (recomendado) exige o mesmo token no campo "Token da ponte" do G-360 */
 "use strict";
 const http = require("http");
+const crypto = require("crypto");
 const net = require("net");
 
-const VERSION = "1";
+const VERSION = "2";
 const PORT = Number(process.env.BRIDGE_PORT) || 9101;
 const ORIGINS = (process.env.ALLOWED_ORIGINS || "https://erp.m7tech.app.br")
   .split(",").map(s => s.trim()).filter(Boolean);
-const MAX_BYTES = 1024 * 1024;
+const MAX_BYTES = 1024 * 1024; // máximo de bytes ESC/POS já decodificados
+const MAX_BODY = Math.ceil(MAX_BYTES * 4 / 3) + 4096; // base64 (+33%) mais o JSON ao redor
+const TOKEN = process.env.BRIDGE_TOKEN || ""; // opcional: se definido, /print exige o header X-Bridge-Token
 const PORTS = (process.env.ALLOWED_PRINTER_PORTS || "9100,9101,9102,9103,9104,9105,9106,9107,9108,9109,515,631")
   .split(",").map(x => Number(x.trim())).filter(Boolean);
 
@@ -33,11 +37,17 @@ function cors(req, res) {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Vary", "Origin");
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Bridge-Token");
     res.setHeader("Access-Control-Allow-Private-Network", "true"); // Chrome: site público -> localhost
     return true;
   }
   return !origin && !!process.env.ALLOW_NO_ORIGIN; // sem Origin só com ALLOW_NO_ORIGIN=1 (testes com curl)
+}
+function tokenOk(req) {
+  if (!TOKEN) return true;
+  const got = Buffer.from(String(req.headers["x-bridge-token"] || ""));
+  const want = Buffer.from(TOKEN);
+  return got.length === want.length && crypto.timingSafeEqual(got, want);
 }
 const json = (res, code, obj) => { res.writeHead(code, { "Content-Type": "application/json" }); res.end(JSON.stringify(obj)); };
 
@@ -55,10 +65,11 @@ function sendRaw(host, port, data) {
 http.createServer((req, res) => {
   if (!cors(req, res)) return json(res, 403, { ok: false, error: "Origem não autorizada. Ajuste ALLOWED_ORIGINS." });
   if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
-  if (req.method === "GET" && req.url === "/health") return json(res, 200, { ok: true, version: VERSION });
+  if (req.method === "GET" && req.url === "/health") return json(res, 200, { ok: true, version: VERSION, tokenRequired: !!TOKEN });
   if (req.method === "POST" && req.url === "/print") {
+    if (!tokenOk(req)) return json(res, 401, { ok: false, error: "Token da ponte inválido. Confira o campo Token nas configurações de impressão." });
     const chunks = []; let size = 0;
-    req.on("data", c => { size += c.length; if (size > MAX_BYTES * 2) { req.destroy(); } else chunks.push(c); });
+    req.on("data", c => { size += c.length; if (size > MAX_BODY) { json(res, 413, { ok: false, error: "Dados de impressão grandes demais." }); req.destroy(); } else if (size <= MAX_BODY) chunks.push(c); });
     req.on("end", async () => {
       try {
         const body = JSON.parse(Buffer.concat(chunks).toString("utf8"));

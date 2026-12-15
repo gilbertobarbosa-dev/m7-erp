@@ -9,7 +9,7 @@
   const CFG_KEY = "m7:thermal:v1";
   const DEFAULTS = {
     mode: "browser", width: 58, codepage: "cp850", copies: 1, cut: true, drawer: false, auto: false,
-    baud: 9600, host: "", port: 9100, bridge: "http://127.0.0.1:9101", usbId: null
+    baud: 9600, host: "", port: 9100, bridge: "http://127.0.0.1:9101", token: "", usbId: null
   };
   const loadCfg = () => {
     try { return { ...DEFAULTS, ...(JSON.parse(localStorage.getItem(CFG_KEY) || "{}")) }; }
@@ -317,7 +317,7 @@
     if (!host) throw Error("Informe o IP da impressora.");
     let res;
     try {
-      res = await fetch(bridgeUrl("/print"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ host, port, data: b64(bytes) }) });
+      res = await fetch(bridgeUrl("/print"), { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, cfg.token ? { "X-Bridge-Token": String(cfg.token) } : {}), body: JSON.stringify({ host, port, data: b64(bytes) }) });
     } catch (_) { throw Error("Não consegui falar com a ponte de impressão. Confirme que o m7-print-bridge está em execução."); }
     const j = await res.json().catch(() => ({}));
     if (!res.ok || !j.ok) throw Error(j.error || "A ponte não conseguiu imprimir (HTTP " + res.status + ").");
@@ -383,7 +383,7 @@
     $("th-mode").value = cfg.mode; $("th-width").value = String(cfg.width); $("th-cp").value = cfg.codepage;
     $("th-copies").value = String(cfg.copies); $("th-baud").value = String(cfg.baud);
     $("th-cut").checked = !!cfg.cut; $("th-drawer").checked = !!cfg.drawer; $("th-auto").checked = !!cfg.auto;
-    $("th-host").value = cfg.host || ""; $("th-port").value = cfg.port || 9100; $("th-bridge").value = cfg.bridge || "";
+    $("th-host").value = cfg.host || ""; $("th-port").value = cfg.port || 9100; $("th-bridge").value = cfg.bridge || ""; $("th-token").value = cfg.token || "";
     $("th-serial-box").style.display = cfg.mode === "serial" ? "" : "none";
     $("th-net-box").style.display = cfg.mode === "network" ? "" : "none";
     $("th-pair").style.display = ["usb", "bluetooth", "serial"].includes(cfg.mode) ? "" : "none";
@@ -402,7 +402,7 @@
   function bind() {
     if (!$("th-mode")) return;
     const map = { "th-mode": ["mode", v => v], "th-width": ["width", Number], "th-cp": ["codepage", v => v], "th-copies": ["copies", Number], "th-baud": ["baud", Number],
-      "th-host": ["host", v => v.trim()], "th-port": ["port", v => Number(v) || 9100], "th-bridge": ["bridge", v => v.trim()] };
+      "th-host": ["host", v => v.trim()], "th-port": ["port", v => Number(v) || 9100], "th-bridge": ["bridge", v => v.trim()], "th-token": ["token", v => v.trim()] };
     Object.entries(map).forEach(([id, [k, f]]) => { $(id).onchange = () => { cfg[k] = f($(id).value); if (k === "baud" || k === "mode") { T.port = null; } saveCfg(); refreshUI(); }; });
     [["th-cut", "cut"], ["th-drawer", "drawer"], ["th-auto", "auto"]].forEach(([id, k]) => { $(id).onchange = () => { cfg[k] = $(id).checked; saveCfg(); }; });
     const si = () => { S.shop_info = { doc: $("s-doc").value.trim(), phone: $("s-phone").value.trim(), addr: $("s-addr").value.trim(), foot: $("s-foot").value.trim() }; save(); };
