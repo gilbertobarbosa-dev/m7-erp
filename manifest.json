@@ -1,7 +1,7 @@
 {
-  "name": "Sistema de Gestão ERP + PDV",
-  "short_name": "Gestão ERP",
-  "description": "Sistema de Gestão ERP + PDV. Desenvolvido por Gilberto Barbosa.",
+  "name": "Sistema de Gestão",
+  "short_name": "Gestão",
+  "description": "Sistema de Gestão. Desenvolvido por Gilberto Barbosa.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

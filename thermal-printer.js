@@ -99,7 +99,7 @@
 
   function companyHeader(doc) {
     const i = info();
-    doc.center(S.shop || "Gestão ERP", { bold: true, dbl: true });
+    doc.center(S.shop || "Sistema de Gestão", { bold: true, dbl: true });
     if (i.doc) doc.center("CNPJ/CPF: " + i.doc);
     if (i.addr) doc.center(i.addr);
     if (i.phone) doc.center("Tel: " + i.phone);
@@ -155,7 +155,7 @@
     doc.center(info().foot || "Obrigado pela preferência!");
     doc.blank();
     doc.center("Este documento não tem valor fiscal.");
-    doc.center("Gestão ERP + PDV");
+    doc.center("Sistema de Gestão");
     return doc;
   }
 
