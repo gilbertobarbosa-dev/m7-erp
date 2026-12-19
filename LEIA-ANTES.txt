@@ -40,4 +40,4 @@ REQUISITOS NO SUPABASE
 - Link por e-mail: o template "Magic Link" precisa estar ativo (Authentication > Email Templates) e a Redirect URL do domínio liberada.
 - "Sair de todos os aparelhos" usa signOut global (já suportado pelo Supabase).
 
-Substitua index.html, sw.js e LEIA-ANTES.txt (e rode company_team.sql) na pasta m7-erp-main e publique (cache v66).
+Atualização PDV profissional v102: substitua os arquivos do projeto pelos desta pasta e publique. Não execute company_team.sql; as funções de equipe já estão atualizadas no Supabase. Cache atualizado para v102.
