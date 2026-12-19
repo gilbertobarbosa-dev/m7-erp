@@ -40,7 +40,7 @@ REQUISITOS NO SUPABASE
 - Link por e-mail: o template "Magic Link" precisa estar ativo (Authentication > Email Templates) e a Redirect URL do domínio liberada.
 - "Sair de todos os aparelhos" usa signOut global (já suportado pelo Supabase).
 
-Atualização PDV profissional v105: substitua os arquivos do projeto pelos desta pasta e publique (index.html, sw.js e thermal-printer.js mudaram). Não execute company_team.sql; as funções de equipe já estão atualizadas no Supabase. Cache atualizado para v105. Nenhuma alteração de banco/SQL.
+Atualização PDV profissional v106: substitua os arquivos do projeto pelos desta pasta e publique (index.html, sw.js e thermal-printer.js mudaram). Não execute company_team.sql; as funções de equipe já estão atualizadas no Supabase. Cache atualizado para v106. Nenhuma alteração de banco/SQL.
 
 NOVO NA v103 (PDV)
 - Layout em duas colunas no computador: produtos e carrinho à esquerda; total, desconto, pagamento e "Finalizar" fixos à direita. No celular continua em uma coluna, com o botão "Finalizar venda · R$ total" sempre visível.
@@ -65,3 +65,10 @@ NOVO NA v105
 - Menu: "PDV · Frente de caixa" agora é só "Vendas".
 - Removida a faixa azul do topo do PDV (título, data e indicadores do dia, que continuam no Resumo). Só aparece um aviso discreto quando estiver sem internet ou com venda pendente.
 - Um único campo para buscar por nome e ler código de barras (leitor com ou sem Enter). F2 ou F3 levam o cursor até ele.
+
+NOVO NA v106 (PDV mais enxuto)
+- Ícones de traço no lugar de emojis (busca, formas de pagamento, suspender).
+- Produtos: no celular viram lista compacta; estoque só aparece quando está baixo ou zerado; começa com 12 produtos e "Ver todos".
+- "Peso, quantidade ou escolher da lista" fica recolhido e abre sozinho para produto vendido por peso (Enter adiciona).
+- "Venda sem produto cadastrado" fica recolhida; abre sozinha se houver valor.
+- "Suspender venda" virou botão de ícone ao lado de "Finalizar venda".
