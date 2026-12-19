@@ -40,7 +40,7 @@ REQUISITOS NO SUPABASE
 - Link por e-mail: o template "Magic Link" precisa estar ativo (Authentication > Email Templates) e a Redirect URL do domínio liberada.
 - "Sair de todos os aparelhos" usa signOut global (já suportado pelo Supabase).
 
-Atualização PDV profissional v104: substitua os arquivos do projeto pelos desta pasta e publique (index.html, sw.js e thermal-printer.js mudaram). Não execute company_team.sql; as funções de equipe já estão atualizadas no Supabase. Cache atualizado para v104. Nenhuma alteração de banco/SQL.
+Atualização PDV profissional v105: substitua os arquivos do projeto pelos desta pasta e publique (index.html, sw.js e thermal-printer.js mudaram). Não execute company_team.sql; as funções de equipe já estão atualizadas no Supabase. Cache atualizado para v105. Nenhuma alteração de banco/SQL.
 
 NOVO NA v103 (PDV)
 - Layout em duas colunas no computador: produtos e carrinho à esquerda; total, desconto, pagamento e "Finalizar" fixos à direita. No celular continua em uma coluna, com o botão "Finalizar venda · R$ total" sempre visível.
@@ -60,3 +60,8 @@ NOVO NA v104 (visual do PDV)
 - Direita = "cupom" da venda: itens com "2 × R$ 0,80", ajuste de quantidade, total em destaque, desconto recolhido ("Aplicar desconto"), forma de pagamento em botões e troco ao lado do valor recebido.
 - "Finalizar venda" fica sempre visível (fixo no rodapé da coluna no computador e da tela no celular); a linha alterada pisca ao adicionar item.
 - Venda sem produto cadastrado: o campo de valor só aparece quando não há itens.
+
+NOVO NA v105
+- Menu: "PDV · Frente de caixa" agora é só "Vendas".
+- Removida a faixa azul do topo do PDV (título, data e indicadores do dia, que continuam no Resumo). Só aparece um aviso discreto quando estiver sem internet ou com venda pendente.
+- Um único campo para buscar por nome e ler código de barras (leitor com ou sem Enter). F2 ou F3 levam o cursor até ele.

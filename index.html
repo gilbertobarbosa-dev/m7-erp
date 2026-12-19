@@ -293,26 +293,16 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 <style id="m7-pdv-v104">
 /* v104: PDV — catálogo à esquerda, "cupom" da venda à direita */
 #t-ent{--pdv-ink:#0A1128;--pdv-ink2:#13264f;--pdv-mute:#aebfdc}
-/* cabeçalho compacto */
-#t-ent .pdv-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:2px 0 14px;padding:14px 20px;border-radius:16px;background:linear-gradient(120deg,var(--pdv-ink),var(--pdv-ink2));color:#fff;box-shadow:none}
-#t-ent .pdv-head h1{margin:0;font-size:clamp(20px,2.4vw,26px);line-height:1.15;letter-spacing:-.5px;font-weight:800}
-#t-ent .pdv-head p{margin:4px 0 0;font-size:12.5px;color:var(--pdv-mute)}
-.pdv-live{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;margin-left:8px;padding:4px 10px;border-radius:99px;background:#ffffff16;color:#c9f7df;font-size:11px;font-weight:700;letter-spacing:.2px}
-.pdv-live i{width:7px;height:7px;border-radius:50%;background:#43d18b;box-shadow:0 0 0 3px #43d18b25}
-.pdv-live[data-st="local"]{color:#cfe0ff}.pdv-live[data-st="local"] i{background:#7fb0ff;box-shadow:0 0 0 3px #7fb0ff25}
-.pdv-live[data-st="off"],.pdv-live[data-st="pend"]{color:#ffe2a8}.pdv-live[data-st="off"] i,.pdv-live[data-st="pend"] i{background:#f5b335;box-shadow:0 0 0 3px #f5b33527}
-.pdv-stats{display:flex}
-.pdv-stats>div{padding:0 18px;border-left:1px solid #ffffff24;text-align:right;min-width:0}
-.pdv-stats>div:first-child{border-left:0}
-.pdv-stats b{display:block;font-size:20px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pdv-stats small{font-size:11.5px;color:var(--pdv-mute)}
+/* aviso de conexão */
+.pdv-status{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:9px 14px;border-radius:12px;background:var(--al);color:var(--a);font-size:13px;font-weight:700}
+.pdv-status[hidden]{display:none}
+.pdv-status i{width:8px;height:8px;border-radius:50%;background:currentColor}
 /* grade */
 #t-ent .sv.pdv-grid{max-width:1240px;margin:0 auto}
-.pdv-grid .sv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pdv-find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-#t-ent .pdv-find input{min-height:50px;margin:0;font-size:15px;border-radius:12px}
-#t-ent #e-code{border:2px solid var(--m7-blue);background:var(--card);font-weight:600}
-#t-ent #e-code:focus{box-shadow:0 0 0 4px var(--focus)}
+.pdv-sr,.pdv-grid .sv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pdv-find{display:block}
+#t-ent #pdv-q{min-height:54px;margin:0;font-size:16px;font-weight:600;border:2px solid var(--m7-blue);border-radius:14px;background:var(--card)}
+#t-ent #pdv-q:focus{box-shadow:0 0 0 4px var(--focus)}
 /* categorias */
 .pdv-cats{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
 .pdv-cats::-webkit-scrollbar{display:none}
@@ -328,6 +318,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 .pdv-res .mg{grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;font-style:normal;font-weight:800;font-size:15px;letter-spacing:-.3px;color:var(--tint);background:color-mix(in srgb,var(--tint) 15%,var(--card))}
 .pdv-res .pn{font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;align-self:center}
 .pdv-res .pp{grid-column:2;white-space:nowrap;font-size:15.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--tx)}
+.pdv-res .pp small{font-size:11px;font-weight:700;color:var(--mu);margin-left:1px}
 .pdv-res .ps{grid-column:1/-1;margin-top:6px;font-size:11.5px;font-weight:600;color:var(--mu)}
 .pdv-res .ps.w{color:var(--a)}.pdv-res .ps.z{color:var(--r)}
 /* lista + atalhos */
@@ -428,13 +419,9 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
  .pdv-tk{margin-top:16px}
 }
 @media(max-width:620px){
- #t-ent .pdv-head{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px}
- .pdv-stats{justify-content:space-between}
- .pdv-stats>div{flex:1;padding:0 8px;text-align:left}
- .pdv-stats>div:first-child{padding-left:0}
- .pdv-stats b{font-size:16px}
- .pdv-find{grid-template-columns:1fr}
  .pdv-res{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pdv-res button{grid-template-columns:38px minmax(0,1fr);column-gap:8px;padding:10px}
+ .pdv-res .mg{width:38px;height:38px;font-size:13px}
  #t-ent .sv-add{grid-template-columns:minmax(0,1fr) 84px}
  #t-ent .sv-addcell{grid-column:1/-1}
  #t-ent .sv-addcell .sv-addbtn{width:100%}
@@ -530,17 +517,13 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 </section>
 
 <section class="tab" id="t-ent">
- <div class="pdv-head">
-  <div class="pdv-id"><h1>Frente de caixa <span class="pdv-live" id="pdv-live" data-st="local"><i></i><span id="pdv-live-t">Caixa</span></span></h1><p id="pdv-clock">Registre produtos, aplique descontos e conclua pagamentos.</p></div>
-  <div class="pdv-stats" aria-label="Resumo do dia"><div><b id="pk-n">0</b><small>vendas hoje</small></div><div><b id="pk-v">R$ 0,00</b><small>faturado</small></div><div><b id="pk-t">–</b><small>ticket médio</small></div></div>
- </div>
+ <h1 class="pdv-sr">Vendas</h1>
+ <div class="pdv-status" id="pdv-live" data-st="local" role="status" hidden><i></i><span id="pdv-live-t"></span></div>
  <div class="card sv pdv-grid" id="a-venda">
   <div class="pdv-main">
    <div class="pdv-held" id="pdv-held" hidden></div>
-   <div class="pdv-find">
-    <div><label class="sv-sr" for="e-code">Código de barras ou SKU (leitor ou digitação)</label><input id="e-code" autocomplete="off" autocapitalize="characters" placeholder="📷 Leitor ou código de barras"></div>
-    <div><label class="sv-sr" for="pdv-q">Buscar produto por nome ou código</label><input id="pdv-q" type="search" autocomplete="off" placeholder="🔎 Buscar produto"></div>
-   </div>
+   <div class="pdv-find"><label class="sv-sr" for="pdv-q">Buscar produto por nome ou ler o código de barras</label><input id="pdv-q" type="search" autocomplete="off" autocapitalize="off" enterkeyhint="search" placeholder="🔎 Produto ou código de barras">
+    <input id="e-code" type="text" hidden tabindex="-1" aria-hidden="true" autocomplete="off"></div>
    <div class="pdv-cats" id="pdv-cats" role="group" aria-label="Categorias" hidden></div>
    <div class="pdv-res-h" id="pdv-res-h" hidden></div><div class="pdv-res" id="pdv-res" role="list" hidden></div>
    <div class="sv-add">
@@ -548,7 +531,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
     <div><label for="e-qty">Qtd.</label><input id="e-qty" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
     <div class="sv-addcell"><button class="gh sv-addbtn" id="e-add" type="button">+ Adicionar</button></div>
    </div>
-   <p class="pdv-keys"><span><kbd>F2</kbd>leitor</span><span><kbd>F3</kbd>busca</span><span><kbd>1–5</kbd>pagamento</span><span><kbd>F4</kbd>suspender</span><span><kbd>F9</kbd>finalizar</span></p>
+   <p class="pdv-keys"><span><kbd>F2</kbd>buscar ou ler código</span><span><kbd>1–5</kbd>pagamento</span><span><kbd>F4</kbd>suspender</span><span><kbd>F9</kbd>finalizar</span></p>
   </div>
   <div class="pdv-side">
    <div class="pdv-tk">
@@ -710,7 +693,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 <nav id="nav" aria-label="Navegação principal">
  <div class="nav-brand"><img class="nav-logo" src="m7-logo.png" width="42" height="42" alt="Logo do Sistema de Gestão"><div><b>Sistema de Gestão</b></div></div>
  <div class="nav-grp" data-grp="0"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Visão geral<i>▾</i></div><div class="nav-items"><button data-go="res"><span>📊</span>Resumo</button></div></div>
- <div class="nav-grp" data-grp="1"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Vendas<i>▾</i></div><div class="nav-items"><button data-go="ent" data-scroll="a-venda"><span>🧾</span>PDV · Frente de caixa</button><button data-go="rec"><span>⏳</span>Fiados e recebimentos</button><button data-go="orc"><span>🧾</span>Orçamentos e encomendas</button></div></div>
+ <div class="nav-grp" data-grp="1"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Vendas<i>▾</i></div><div class="nav-items"><button data-go="ent" data-scroll="a-venda"><span>🧾</span>Vendas</button><button data-go="rec"><span>⏳</span>Fiados e recebimentos</button><button data-go="orc"><span>🧾</span>Orçamentos e encomendas</button></div></div>
  <div class="nav-grp" data-grp="2"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Compras<i>▾</i></div><div class="nav-items"><button data-go="comp" data-scroll="sup-box"><span>🏭</span>Fornecedores</button><button data-go="comp" data-scroll="a-pedido"><span>🛒</span>Novo pedido</button><button data-go="comp" data-scroll="a-recebimentos"><span>📦</span>Pedidos e recebimentos</button><button data-go="comp" data-scroll="a-pagar"><span>💳</span>Contas a pagar</button><button data-go="comp" data-scroll="a-devolucoes"><span>↩️</span>Devoluções</button></div></div>
  <div class="nav-grp" data-grp="3"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Financeiro<i>▾</i></div><div class="nav-items"><button data-go="gas"><span>💸</span>Gastos</button><button data-go="rel" data-rel="cx" data-scroll="a-caixa"><span>🏧</span>Fechamento de caixa</button><button data-go="rel" data-rel="fin"><span>📈</span>Relatórios</button></div></div>
  <div class="nav-grp" data-grp="4"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Cadastros<i>▾</i></div><div class="nav-items"><button data-go="cad" data-scroll="a-loja"><span>🏪</span>Minha loja</button><button data-go="cad" data-scroll="a-pix"><span>📲</span>Pix</button><button data-go="cad" data-scroll="a-clientes"><span>👥</span>Clientes</button><button data-go="cad" data-scroll="a-produtos"><span>📦</span>Produtos</button><button data-go="cad" data-scroll="a-impressora"><span>🖨️</span>Impressora</button></div></div>
@@ -3135,7 +3118,7 @@ pixLoadFields();if(typeof thermalLoadFields==="function")thermalLoadFields();syn
 
 
 /* ===== Comercial: termos, primeiros passos, suporte, extrato do cliente e planilha CSV ===== */
-const APP_VERSION="v104";let M7_SUPPORT_WHATS="5548991637371";
+const APP_VERSION="v105";let M7_SUPPORT_WHATS="5548991637371";
 const TERMS_KEY="m7:terms:v2";
 const TERMS_HTML=`<h3>Termos de Uso</h3><p><small>Versão 2 · atualizada em dezembro de 2026</small></p>
 <p><b>1. O que é o sistema.</b> Aplicativo de gestão para pequenos comércios (vendas, estoque, fiado, gastos e caixa), fornecido por Gilberto Barbosa.</p>
@@ -4365,7 +4348,7 @@ input,select,textarea,#m7-login-gate .gate-form input,#a-conexao #sb-email,#a-co
  const need=["pdv-q","pdv-res","e-code","e-prod","e-qty","e-add","e-cart","e-val","e-disc","pdv-dpct","e-met","e-save","pdv-recv"];
  if(need.some(id=>!g(id)))return;
  const fine=matchMedia("(pointer:fine)").matches;
- if(fine){g("pdv-q").placeholder="🔎 Buscar produto (F3)";g("e-code").placeholder="📷 Leitor ou código (F2)"}
+ if(fine)g("pdv-q").placeholder="🔎 Buscar produto ou ler código de barras (F2)"
  const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
  const activeProducts=()=>(S.pr||[]).filter(p=>p.status!=="inactive");
  const cents=v=>moneyToCents(v,"Valor");
@@ -4406,7 +4389,7 @@ input,select,textarea,#m7-login-gate .gate-form input,#a-conexao #sb-email,#a-co
  function chip(p){
   const frac=isFractional(p),n=p.stock==null?null:Number(p.stock),low=p.min_stock!=null?Number(p.min_stock):3;
   const st=n==null?"":n<=0?'<span class="ps z">Sem estoque</span>':n<=low?'<span class="ps w">Restam '+esc(String(round3(n)))+'</span>':'<span class="ps">Estoque '+esc(String(round3(n)))+'</span>';
-  return `<button type="button" data-pid="${esc(String(p.id))}" role="listitem"><i class="mg" style="--tint:${tint(p.name)}">${esc(mono(p.name))}</i><span class="pn">${esc(p.name)}</span><span class="pp">${R(p.price)}${frac?"/"+esc(unitOf(p).toLowerCase()):""}</span>${st}</button>`;
+  return `<button type="button" data-pid="${esc(String(p.id))}" role="listitem"><i class="mg" style="--tint:${tint(p.name)}">${esc(mono(p.name))}</i><span class="pn">${esc(p.name)}</span><span class="pp">${R(p.price)}${frac?"<small>/"+esc(unitOf(p).toLowerCase())+"</small>":""}</span>${st}</button>`;
  }
  function catalog(){
   const rank=new Map(topSellers().map((p,i)=>[String(p.id),i]));
@@ -4445,10 +4428,14 @@ input,select,textarea,#m7-login-gate .gate-form input,#a-conexao #sb-email,#a-co
   const v=g("pdv-q").value.trim();if(!v)return;
   const lv=v.toLowerCase(),list=search(v);
   const p=activeProducts().find(x=>String(x.barcode||"")===v||String(x.sku||"").toLowerCase()===lv)||list[0];
-  if(!p)return toast("Nenhum produto encontrado.");
+  if(!p)return toast(/^\d{6,}$/.test(v)?"Nenhum produto com o código "+v+".":"Nenhum produto encontrado.");
   addProduct(p);g("pdv-q").value="";drawResults();
  });
- g("e-code").addEventListener("keydown",e=>{if(e.key==="Escape")g("e-code").value=""});
+ g("pdv-q").addEventListener("change",()=>{
+  const v=g("pdv-q").value.trim();if(!v)return;const lv=v.toLowerCase();
+  const p=activeProducts().find(x=>String(x.barcode||"")===v||String(x.sku||"").toLowerCase()===lv);
+  if(p){addProduct(p);g("pdv-q").value="";drawResults()}
+ });
 
  /* ---- carrinho: +/−, limpar ---- */
  g("e-cart").addEventListener("click",e=>{
@@ -4503,26 +4490,13 @@ input,select,textarea,#m7-login-gate .gate-form input,#a-conexao #sb-email,#a-co
   if(t.total>0&&rc<t.total){e.preventDefault();e.stopImmediatePropagation();g("pdv-recv").focus();toast("O valor recebido é menor que o total da venda.")}
  },true);
 
- /* ---- status, relógio, indicadores ---- */
+ /* ---- aviso de conexão (só aparece quando há algo a resolver) ---- */
  function status(){
-  const el=g("pdv-live"),tx=g("pdv-live-t");let st="local",txt="MODO LOCAL";
-  if(!navigator.onLine){st="off";txt="SEM INTERNET"}
-  else if(S.pendingSale||S.pendingReceipt){st="pend";txt="VENDA PENDENTE"}
-  else if(typeof isCompanyWorkspace==="function"&&isCompanyWorkspace()){st="on";txt="NUVEM · ONLINE"}
-  el.dataset.st=st;tx.textContent=txt;
- }
- function clock(){
-  const d=new Date(),p=g("pdv-clock");if(!p)return;
-  const day=d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
-  p.textContent=(S.shop?S.shop+" · ":"")+day.charAt(0).toUpperCase()+day.slice(1)+" · "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
- }
- function kpis(){
-  const d=new Date(),today=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  const m=new Map();
-  (S.tx||[]).forEach(t=>{if(t.type!=="in"||t.date!==today||t.status==="void"||t.receivable_id||!(t.sale_id||(t.items&&t.items.length)))return;const k=t.sale_id||t.id;m.set(k,(m.get(k)||0)+Number(t.amount||0))});
-  (S.rc||[]).forEach(r=>{if(r.date!==today)return;const k=r.sale_id||r.id;m.set(k,(m.get(k)||0)+Number(r.total||0))});
-  const n=m.size,v=[...m.values()].reduce((a,b)=>a+b,0);
-  g("pk-n").textContent=String(n);g("pk-v").textContent=R(v);g("pk-t").textContent=n?R(v/n):"–";
+  const el=g("pdv-live"),tx=g("pdv-live-t");if(!el)return;
+  let st="ok",txt="";
+  if(!navigator.onLine){st="off";txt="Sem internet"}
+  else if(S.pendingSale||S.pendingReceipt){st="pend";txt="Venda pendente de confirmação"}
+  el.dataset.st=st;tx.textContent=txt;el.hidden=st==="ok";
  }
 
  /* ---- coluna do cupom: cabe na tela e mantém "Finalizar" visível ---- */
@@ -4561,7 +4535,7 @@ input,select,textarea,#m7-login-gate .gate-form input,#a-conexao #sb-email,#a-co
    if(t.dc>0)g("pdv-discd").open=true;
    g("e-save").textContent=t.total>0?"Finalizar venda · "+brl(t.total):"Finalizar venda";
    const n=CART.length;g("pdv-cn").textContent=n?"("+n+" "+(n>1?"itens":"item")+")":"";g("pdv-clear").hidden=!n;
-   drawCash(t);status();kpis();flash();fitSoon();
+   drawCash(t);status();flash();fitSoon();
    if(document.activeElement!==g("pdv-q")||g("pdv-q").value.trim()==="")drawResults();
   }catch(e){console.warn("PDV",e)}
   finally{inRefresh=false}
@@ -4579,8 +4553,7 @@ input,select,textarea,#m7-login-gate .gate-form input,#a-conexao #sb-email,#a-co
  document.addEventListener("keydown",e=>{
   if(document.body.dataset.tab!=="ent"||e.altKey||e.metaKey||document.querySelector("dialog[open]"))return;
   const el=document.activeElement,typing=el&&(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)||el.isContentEditable);
-  if(e.key==="F2"){e.preventDefault();g("e-code").focus();return}
-  if(e.key==="F3"){e.preventDefault();g("pdv-q").focus();return}
+  if(e.key==="F2"||e.key==="F3"){e.preventDefault();g("pdv-q").focus();g("pdv-q").select();return}
   if(e.key==="F9"||(e.key==="Enter"&&e.ctrlKey)){e.preventDefault();g("e-save").click();return}
   if(!typing&&!e.ctrlKey&&/^[1-5]$/.test(e.key)){
    const b=g("sv-pay").querySelectorAll("[data-m]")[+e.key-1];if(b){e.preventDefault();b.click()}
@@ -4588,10 +4561,9 @@ input,select,textarea,#m7-login-gate .gate-form input,#a-conexao #sb-email,#a-co
  });
 
  /* ---- foco: ao abrir o PDV e depois do recibo (só com teclado/mouse, não no celular) ---- */
- new MutationObserver(()=>{if(document.body.dataset.tab==="ent"){refresh();if(fine)setTimeout(()=>g("e-code").focus(),60)}}).observe(document.body,{attributes:true,attributeFilter:["data-tab"]});
- const rd=g("rdlg");if(rd)rd.addEventListener("close",()=>{if(document.body.dataset.tab==="ent"&&fine)g("e-code").focus()});
- setInterval(()=>{if(document.body.dataset.tab==="ent")clock()},20000);
- clock();refresh();
+ new MutationObserver(()=>{if(document.body.dataset.tab==="ent"){refresh();if(fine)setTimeout(()=>g("pdv-q").focus(),60)}}).observe(document.body,{attributes:true,attributeFilter:["data-tab"]});
+ const rd=g("rdlg");if(rd)rd.addEventListener("close",()=>{if(document.body.dataset.tab==="ent"&&fine)g("pdv-q").focus()});
+ refresh();
 })();
 </script>
 
@@ -4625,7 +4597,7 @@ input,select,textarea,#m7-login-gate .gate-form input,#a-conexao #sb-email,#a-co
   const h=capture();if(!h)return toast("Nada para suspender: o carrinho está vazio.");
   held.push(h);if(!store(held))return;
   reset();toast("Venda suspensa. Atenda o próximo cliente.");render();
-  if(matchMedia("(pointer:fine)").matches)g("e-code").focus();
+  if(matchMedia("(pointer:fine)").matches)g("pdv-q").focus();
  }
  function restore(h){
   reset();const notes=[];
