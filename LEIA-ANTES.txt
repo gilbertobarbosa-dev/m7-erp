@@ -40,4 +40,16 @@ REQUISITOS NO SUPABASE
 - Link por e-mail: o template "Magic Link" precisa estar ativo (Authentication > Email Templates) e a Redirect URL do domínio liberada.
 - "Sair de todos os aparelhos" usa signOut global (já suportado pelo Supabase).
 
-Atualização PDV profissional v102: substitua os arquivos do projeto pelos desta pasta e publique. Não execute company_team.sql; as funções de equipe já estão atualizadas no Supabase. Cache atualizado para v102.
+Atualização PDV profissional v103: substitua os arquivos do projeto pelos desta pasta e publique (index.html, sw.js e thermal-printer.js mudaram). Não execute company_team.sql; as funções de equipe já estão atualizadas no Supabase. Cache atualizado para v103. Nenhuma alteração de banco/SQL.
+
+NOVO NA v103 (PDV)
+- Layout em duas colunas no computador: produtos e carrinho à esquerda; total, desconto, pagamento e "Finalizar" fixos à direita. No celular continua em uma coluna, com o botão "Finalizar venda · R$ total" sempre visível.
+- Busca rápida por nome/SKU/código (F3) e atalho "Mais vendidos" (calculado do histórico de vendas do aparelho).
+- Carrinho com botões − / + por item, contador de itens e "Limpar carrinho".
+- Desconto em R$ ou em % (um preenche o outro).
+- Dinheiro: valor recebido, sugestões de cédulas e troco na tela. O recibo (tela, WhatsApp e impressora térmica) mostra "Recebido" e "Troco". Bloqueia finalizar se o valor recebido for menor que o total.
+- Atalhos: F2 leitor, F3 busca, 1–5 forma de pagamento, F9 ou Ctrl+Enter finalizar.
+- Após a venda o caixa permanece no PDV (fiado/parcelado continua indo para Recebimentos) e o foco volta ao leitor.
+- Indicadores do dia (vendas, faturado, ticket médio) e status real: NUVEM · ONLINE, MODO LOCAL, SEM INTERNET ou VENDA PENDENTE.
+- Corrigido: ao remover o último item do carrinho, o valor/descrição antigos ficavam no campo e podiam virar uma venda avulsa por engano.
+- Vendas suspensas (F4): guarda o carrinho, cliente, desconto e forma de pagamento para atender outro cliente; até 10 por aparelho, separadas por empresa. Ficam salvas só neste aparelho (não vão para a nuvem). Ao retomar, preços são atualizados pelo cadastro e produtos removidos saem do carrinho, com aviso. Retomar com uma venda em andamento troca as duas automaticamente.

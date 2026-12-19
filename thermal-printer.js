@@ -151,6 +151,7 @@
     doc.lr("TOTAL", "R$ " + money(total), { bold: true, dbl: true });
     doc.sep();
     doc.lr("Forma de pagamento:", tx.method || "—");
+    if (tx.cash_received != null) { doc.lr("Valor recebido:", "R$ " + money(tx.cash_received)); doc.lr("Troco:", "R$ " + money(tx.change || 0)); }
     doc.sep();
     doc.center(info().foot || "Obrigado pela preferência!");
     doc.blank();
