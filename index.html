@@ -290,152 +290,6 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 @media(prefers-reduced-motion:reduce){.pdv-live i{box-shadow:none}}
 </style>
 
-<style id="m7-pdv-v104">
-/* v104: PDV — catálogo à esquerda, "cupom" da venda à direita */
-#t-ent{--pdv-ink:#0A1128;--pdv-ink2:#13264f;--pdv-mute:#aebfdc}
-/* aviso de conexão */
-.pdv-status{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:9px 14px;border-radius:12px;background:var(--al);color:var(--a);font-size:13px;font-weight:700}
-.pdv-status[hidden]{display:none}
-.pdv-status i{width:8px;height:8px;border-radius:50%;background:currentColor}
-/* grade */
-#t-ent .sv.pdv-grid{max-width:1240px;margin:0 auto}
-.pdv-sr,.pdv-grid .sv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pdv-find{display:block}
-#t-ent #pdv-q{min-height:54px;margin:0;padding-left:46px;font-size:16px;font-weight:600;border:2px solid var(--m7-blue);border-radius:14px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 15px center/20px}
-#t-ent #pdv-q:focus{box-shadow:0 0 0 4px var(--focus)}
-/* categorias */
-.pdv-cats{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
-.pdv-cats::-webkit-scrollbar{display:none}
-.pdv-cats[hidden],.pdv-res[hidden],.pdv-res-h[hidden],.pdv-held[hidden],.pdv-err[hidden],.pdv-cash[hidden],#pdv-clear[hidden],.pdv-manual[hidden]{display:none}
-.pdv-cats button{flex:none;min-height:36px;padding:6px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);box-shadow:none;font-size:13px;font-weight:600}
-.pdv-cats button.on{background:var(--m7-blue);border-color:var(--m7-blue);color:#fff}
-/* produtos */
-.pdv-res-h{margin:14px 0 0;font-size:13px;font-weight:700;color:var(--mu)}
-.pdv-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;margin-top:12px}
-.pdv-res button{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:center;text-align:left;min-height:68px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);box-shadow:none;font-weight:600;transition:border-color .12s,transform .08s}
-.pdv-res button:hover,.pdv-res button:focus-visible{border-color:var(--m7-blue)}
-.pdv-res button:active{transform:scale(.98)}
-.pdv-res .mg{grid-row:1/4;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;font-style:normal;font-weight:800;font-size:14px;letter-spacing:-.3px;color:var(--tint);background:color-mix(in srgb,var(--tint) 15%,var(--card))}
-.pdv-res .pn{grid-column:2;font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pdv-res .pp{grid-column:2;white-space:nowrap;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--tx)}
-.pdv-res .pp small{font-size:11px;font-weight:700;color:var(--mu);margin-left:1px}
-.pdv-res .ps{grid-column:2;font-size:11.5px;font-weight:700}
-.pdv-res .ps.w{color:var(--a)}.pdv-res .ps.z{color:var(--r)}
-.pdv-res .more{grid-column:1/-1;display:flex;justify-content:center;min-height:46px;border-style:dashed;color:var(--m7-blue);font-weight:700}
-/* lista + atalhos */
-.pdv-qtyd{margin-top:14px}
-.pdv-qtyd summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--m7-blue)}
-#t-ent .sv-add{display:grid;grid-template-columns:minmax(0,1fr) 84px auto;gap:10px;align-items:end;margin:4px 0 0}
-#t-ent .sv-addcell .sv-addbtn{width:auto;margin:0;min-height:48px;padding:0 16px;border-style:solid;white-space:nowrap}
-.pdv-keys{display:flex;flex-wrap:wrap;gap:6px 16px;margin:16px 0 0;font-size:12px;color:var(--mu)}
-.pdv-keys kbd{display:inline-block;margin-right:5px;padding:1px 6px;border:1px solid var(--bd);border-radius:5px;font:700 10px system-ui;color:var(--tx);background:var(--bg)}
-/* cupom */
-.pdv-tk{border:1px solid var(--bd);border-radius:16px;background:var(--card);padding:14px 16px 16px}
-.pdv-tk-h{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px dashed var(--bd);font-size:15px}
-.pdv-tk-h span{color:var(--mu);font-size:13px;font-weight:600}
-.pdv-tk-h .sm{margin-left:auto;min-height:34px;font-size:12px}
-#e-cart{position:relative}
-#e-cart:empty{padding:26px 10px;text-align:center;color:var(--mu);font-size:13px;line-height:1.4}
-#e-cart:empty::before{content:"Passe o leitor ou toque em um produto para começar a venda."}
-#e-cart .pdv-line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px;row-gap:5px;align-items:center;padding:10px 0;border:0;border-bottom:1px dashed var(--bd)}
-#e-cart .pdv-li{display:contents}
-#e-cart .pdv-li b{grid-column:1;font-size:14px;font-weight:700;line-height:1.25}
-#e-cart .pdv-li small{grid-column:1;grid-row:2;font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums}
-#e-cart .pdv-line .amt{grid-column:2/4;grid-row:1;text-align:right;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
-#e-cart .pdv-qty{grid-column:2;grid-row:2;display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--bd);border-radius:99px;font-weight:800;font-variant-numeric:tabular-nums}
-#e-cart .pdv-qty span{min-width:24px;text-align:center;font-size:13px}
-#e-cart .pdv-qty button{width:30px;min-width:30px;height:30px;min-height:30px;padding:0;border:0;border-radius:50%;background:var(--bg);color:var(--tx);box-shadow:none;font-size:17px;line-height:1}
-#e-cart .pdv-qty button:disabled{opacity:.3}
-#e-cart .pdv-line .rm{grid-column:3;grid-row:2;width:30px;min-width:30px;height:30px;min-height:30px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mu);box-shadow:none;font-size:14px}
-#e-cart .pdv-line .rm:hover{background:var(--rl);color:var(--r)}
-@keyframes pdvflash{from{background:color-mix(in srgb,var(--m7-cyan) 30%,transparent)}to{background:transparent}}
-#e-cart .pdv-line.flash{animation:pdvflash 1s ease-out}
-.pdv-manual{margin:10px 0 0}
-.pdv-manual summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--m7-blue)}
-#t-ent .pdv-manual label{margin:0;font-size:13px;font-weight:700;color:var(--tx)}
-#t-ent .pdv-manual #e-val{font-size:20px;font-weight:800;min-height:50px;margin-top:6px;text-align:left;color:var(--tx);border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:6px 12px}
-.pdv-sum{display:grid;gap:5px;margin:12px 2px 0;font-size:13px;color:var(--mu)}
-.pdv-sum:empty{display:none}
-.pdv-sum div{display:flex;justify-content:space-between}.pdv-sum b{color:var(--tx);font-variant-numeric:tabular-nums}
-.pdv-sum .dc b{color:var(--r)}
-.pdv-discd{margin-top:10px}
-.pdv-discd summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--m7-blue)}
-.pdv-discd .f2{margin-top:2px}
-.pdv-total{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:16px 18px;border-radius:14px;background:var(--pdv-ink);color:#fff;border:1px solid #ffffff14}
-.pdv-total span{font-size:15px;font-weight:600;color:var(--pdv-mute)}
-.pdv-total strong{font-size:clamp(30px,3.4vw,40px);font-weight:900;letter-spacing:-1.2px;font-variant-numeric:tabular-nums;line-height:1}
-.pdv-err{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--rl);color:var(--r);font-size:13px;font-weight:600}
-/* pagamento */
-.pdv-pay{margin-top:12px;padding:14px;border:1px solid var(--bd);border-radius:16px;background:var(--card)}
-.pdv-pay-h{margin-bottom:10px;font-size:14px;font-weight:700}
-#t-ent .pdv-pay .sv-pay{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-#t-ent .pdv-pay .sv-pay button{position:relative;grid-column:span 2;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 8px;border:1.5px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font-size:13px;font-weight:700;box-shadow:none}
-#t-ent .pdv-pay .sv-pay button:nth-child(n+4){grid-column:span 3}
-#t-ent .pdv-pay .sv-pay button:last-child{grid-column:span 3}
-#t-ent .pdv-pay .sv-pay .pi{display:inline-flex;line-height:0}
-#t-ent .pdv-pay .sv-pay .pi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#t-ent .pdv-pay .sv-pay button:hover{border-color:var(--m7-blue)}
-#t-ent .pdv-pay .sv-pay button.on{background:var(--m7-blue);border-color:var(--m7-blue);color:#fff}
-.pdv-pay .sv-pay kbd{position:absolute;top:3px;right:5px;margin:0;padding:0 4px;border:1px solid var(--bd);border-radius:4px;font:700 9px system-ui;color:var(--mu);background:transparent}
-.pdv-pay .sv-pay button.on kbd{border-color:#ffffff66;color:#fff}
-.pdv-cash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;align-items:center;margin-top:12px;padding:12px;border-radius:12px;background:var(--bg)}
-.pdv-cash label{grid-column:1/-1;margin:0}
-.pdv-cash input{grid-column:1;grid-row:2;margin:0}
-.pdv-cash .pdv-change{grid-column:2;grid-row:2;text-align:right}
-.pdv-quick{grid-column:1/-1;grid-row:3;display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0}
-.pdv-quick button{min-height:38px;padding:6px 12px;font-size:13px;font-weight:700;border-radius:9px;background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:none}
-.pdv-quick button:hover{border-color:var(--m7-blue);color:var(--m7-blue)}
-.pdv-change{font-size:19px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums;color:var(--mu)}
-.pdv-change.ok{color:var(--g)}.pdv-change.bad{color:var(--r)}
-/* ação principal: o único destaque âmbar */
-#t-ent .sv-bar{display:flex;gap:8px;align-items:stretch;margin-top:12px}
-#t-ent .sv-bar #e-save{flex:1;width:auto;min-height:54px;border-radius:14px;font-size:17px;font-weight:800;letter-spacing:.1px;background:linear-gradient(180deg,#FDB84A,#FCA419);color:#0A1128;box-shadow:0 8px 18px rgba(252,164,25,.32)}
-#t-ent .sv-bar #e-save:disabled{opacity:.6}
-#t-ent .sv-bar .pdv-holdbtn{flex:none;width:54px;min-width:54px;min-height:54px;padding:0;display:grid;place-items:center;border:1.5px solid var(--bd);border-radius:14px;background:var(--card);color:var(--mu);box-shadow:none}
-#t-ent .sv-bar .pdv-holdbtn svg{width:22px;height:22px}
-#t-ent .sv-bar .pdv-holdbtn:hover:not(:disabled){color:var(--tx);border-color:var(--mu)}
-#t-ent .sv-bar .pdv-holdbtn:disabled{opacity:.4}
-/* vendas suspensas */
-.pdv-held{margin:0 0 12px;padding:10px 12px;border:1px dashed var(--a);border-radius:12px;background:var(--al)}
-.pdv-held-h{font-size:13px;font-weight:700;color:var(--a);margin-bottom:6px}
-.pdv-hc{display:flex;gap:6px;margin-top:6px}
-.pdv-hc .r{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:50px;text-align:left;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);box-shadow:none;font-weight:700;font-size:14px}
-.pdv-hc .r small{font-weight:500;color:var(--mu);font-size:12px}
-.pdv-hc .r:hover,.pdv-hc .r:focus-visible{border-color:var(--a)}
-.pdv-hc .d{min-width:44px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--mu);box-shadow:none}
-/* desktop: dois painéis */
-@media(min-width:1000px){
- #t-ent .sv.pdv-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(360px,.95fr);gap:18px;align-items:start;background:transparent;border:0;box-shadow:none;padding:0}
- .pdv-main{align-self:stretch;padding:16px;border:1px solid var(--bd);border-radius:16px;background:var(--card)}
- #t-ent .pdv-side .sv-bar{position:sticky;bottom:0;z-index:3;margin-top:0;padding:12px 0 2px;background:linear-gradient(to bottom,transparent,var(--bg) 14px);box-shadow:none}
- .pdv-side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin;scroll-padding-bottom:110px}
- #e-cart{max-height:min(26vh,260px);overflow:auto}
-}
-@media(max-width:999px){
- #t-ent .sv.pdv-grid{display:block}
- .pdv-main,.pdv-side{display:contents}
- .pdv-main>*{order:0}
- #t-ent .sv-bar{position:sticky;bottom:8px;z-index:5;padding:8px;background:var(--card);border-radius:16px;box-shadow:0 -4px 18px rgba(0,0,0,.14)}
- .pdv-tk{margin-top:16px}
-}
-@media(max-width:620px){
- .pdv-res{grid-template-columns:1fr;gap:6px}
- .pdv-res button{grid-template-columns:36px minmax(0,1fr) auto;column-gap:10px;min-height:56px;padding:8px 12px}
- .pdv-res .mg{grid-row:1/3;width:36px;height:36px;font-size:13px}
- .pdv-res .pn{grid-row:1/3;-webkit-line-clamp:1;align-self:center}
- .pdv-res button:has(.ps) .pn{grid-row:1}
- .pdv-res .pp{grid-column:3;grid-row:1/3;align-self:center}
- .pdv-res .ps{grid-row:2}
- #t-ent .sv-add{grid-template-columns:minmax(0,1fr) 84px}
- #t-ent .sv-addcell{grid-column:1/-1}
- #t-ent .sv-addcell .sv-addbtn{width:100%}
-}
-@media(pointer:coarse){.pdv-pay .sv-pay kbd,.pdv-keys{display:none}}
-@media(prefers-reduced-motion:reduce){#e-cart .pdv-line.flash{animation:none}.pdv-res button{transition:none}}
-@media print{#t-ent{display:none!important}}
-</style>
-
-
 </head>
 <body>
 <div id="m7-splash" role="status" aria-label="Carregando Sistema de Gestão"><svg viewBox="0 0 192 192" aria-hidden="true"><image width="192" height="192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAABIFBMVEUSVqfjlRVuUhQRGG0oER8AKKbfjxCWVw9kEAQCVsgEqanWkgoHgt0BfOMFmOqqqlVfXFa5exqfklQzVXkXjdNPkKFRHlG8rxfafQ+TJwAAb9tzj3ZapKS2fiTSghT//38AOsQWeL8wgKNVVY2/hCKq/6rMfwkAAAD7pBgAnPoAov7tmRQAf////wAA//8Aqv//fwC+fgD/qgACiejViA/lkxICheYAAP8BjO3RhA7/AAAAf7/aixGoVgC2dAzGewkCVq1/fwAJdM8DatEGedawawUAfOQIg9zNgw4AeuKoZgYAf38Bg+bDdwYAjfACZcsRZrXhkRIBke8AWcuYZg2qqgCUVwUAVf8HfNcJg9u7eRFzOgQAv//KfQr/vwAAd+JH7qoAAAAAYHRSTlMT1gsFBQivEgUQAxRXjAUDC2P8Cez+BRALC0f9BYZlAg1ExAlwA4gA/fz98gIBAQMCBAOwjtGQAc9wAQStBTBLBwIxKk0nbpBXURgCczfmFBi11hYVAxIDbHRKCQRqBDcWsX07AAAZtklEQVR42u1dh3bbuLZVcU2bJNPfba/D7KRESlSvtiVL7i2OneT//+KhEwBBipJ911t3LSMziaPY0t7AOQenASyBf/FReiXwSuCVwCuBVwKvBF4JvBJ4JfBKQB3tkd+7rcHR832n/YJvvPBs/OfkS/39P4WA06sFNT/1ai3oOc9+b9ezXQx+2ogNw2y8NIG2H9TY148nh6enAzhOTw9PHumLz2EBweOpP0fgTTSM6YsSYOBPTmet7k5kwXGABvrCii7D1tsTshaBv/Z7N4cCeIIeEbh+OQJ+gGf9tIWQH2QMK9ppnd6ty6Fp2x4FX6fgKYX4pZSYoD9sdbOxJySsbusQ64RTCHwHg98eL+sUOx8mUYFnE2hjJP2wvBp8shKtPlKIFcsggL+ic24YIoH5CxAYIbk/bUXF0VMOO7NdZLAywXsYfHVyVI+5zCsEjMmzCfgQ/u638rroKYfwUE/B9TrE0E8ZeDLhhjzMuPpMAj6UncMwOth4WDuDrFWYcFup4k4I1IH3HAJIePpd6+B54xJS8BVdGK8GjwkcAXtzAm0I//TZ8BmFmij94L2Zg154eQKGGxOAn3j4IvAxBagLghzZ7boePCZ1Fp+ZVIdLoLkhAbjkf4YvBR+rM5ySdmL7q3VTh94w4uX8emKYTAXszZQYSc+36OBFR3QqLIINSrGpzrwRN+bn6F/njEBjQwJw+k8LwEf+T7m8093ZKUfR6h3aCvcSTRiCc0Pcco2rxhy7PW7nw6LBJGgO7jchEICtFdKDHbdB/+aG/0zlpj9ohZf5NOAiOA5nMD7jDM6OJgS8t4C/gzojcA3c9QmMnPzpty7D2eEWjwGcWs3hqECl3wpztmykCUyMOmCSrEEDPNkeAdsE10yCYop/LQJwkVvZCKJwxhzmoOePEmet7fi3AXVA+zluR/cOBFwPppwBNPjnfGl+qCqwDoEA9LrZ8zeoYOw1v70i3Oln7t7RIfA5gy+JDszJnoteXZrqa4UJtB0wsLIkZ4bQ1wq4yH4Av2drtqN/J2vGVdkGRyIDMt2SCqy5AiNoPDM+NcTO8W3RyB2HD329KbBagL3NB/A+YfADw22C/TNVBYoS6EHrkwH/BrmlMvrmAvrDHdt+erLtTscb2q68mLdQUk70FFo3PhX365hb0rNx0ybWiVHiKlCQQA3sdjPhS5EJCqJczTt4naGreOJaX9DqY1sE9wK+m5lnEwIXihV9zXwHOusQCMBhlCU8351UEAWqF+Ppu+WygcZyOR2PL+g/22KiBYCvUVqGPqLp8CT8Y6qwXqICk7VWIAB93XJfQviC3tp4TqrjZaMupA6oX3lVfxhj51HgMNKY5U8AveE9lB95/lFWosl9DBTMNIsT0OOH+gZqI54v69Bs2ZUhITeJB0z+AklsoYirmWgWOLyUNAB8x/JzIeHvMAkaK8FMMQKB1nx2b4DjJyEsQn+UhK+GqXOGTeTWjNEyLJI3By0RP3rLNwp+D0KfN4B3Dj05+uqSS9BqAr4GfxkabL5r4uW9eIiN/AiKO5ZXS/iZ3iLxTvpUE6xveBeQ5j8+x/iPkN35ALgnNybBTBECNd38wxiESw+CP2kY5mr4nMNVA/pn3FYFoNKlMkn0t6TID5p5+FNLrhg8mClAoKaT/zCZfhcKz7heGD76cLwMDbQK9D1uAYB7jPUJy38av43xo/14/4yrgFswvd4Dh5Zmv+fSz+Abaw5E4QK4NhejFnzX1PzHE2iPsPxgBmfvNSqQT8AHN5HG4+I+owuGjQ3gUwrv+CJAP+sG4x9K+K8h/g8Yv7KIggrkEnCcx3IK/wnHDz/9y4bwiTLUx8BdsKnKm3+OnErWfqICuQQCkPIfuhUkslj6bTCpa9MfUiYwJ0cCX33YY4uA9q+/SvYnhV9IabmFSkwB+N8Ufh41vcmafhKC16ELMZ+/m0/nS74z6763XuJODaiI83+F5OdJh1/05HIJaAxoFzgj5q4P62lMZKta/rhW3qo6ocl9jVGaMjQ/gd1fxPn3IDUdfiMJZnIJ+GkDFPK42wPjKw18I17+2Mby5T4hPxoNmxYowPm8YWjkwfhCGIzAbvRZ0l9bjz+J53MJtGspBQ6Z69ZEAZ+ZRo/dBOw4N9XS4j124obzevrnjjGBW2TwrM98/x1q9VcJZvIIBCBMyQ/dfRcuONZM/nwbO5vN7CodWomxbHdN8wHjr1GH/S/cfxDl36wLyTpZBbII9MCpIkDlCpUfG+yp2UvTqM9lVzmjZIQ4IL9DnH+PbPh0w/kLnX8m//j/+r7gXptTUQUyCLT9O2UHi+7AiGX+6kqtx4znkpecWziimzcl/kDxJwHTr1cljH8pzD9c2wlLdYnBTDaBmipA1gm1nwtQVfEbRxD+feHsDKIwvTIF/IFoL8olaKJtSX5KwL5nqS44W9urWw1uVRfO+krzHQu3KssPlJ7rdeBTCqVjvI/huZTxfwQfISsR/7+j7+rQVJcpBjNZBNp+RbFALeo/uPaWiv8IJFtR4QEJTw1oQDtqwAfx/5ySHxqPfSEV4iP580paAfqmGiAfyGE130nPoc3foETShIswxfllaf67j6ACfZT33O3B8sP2zgb2qmUV0BEYOSeWosD+SHgPudZsg83GG0DlR5h/6Gn95D4Jmwyff8IZbf5QBZorCNwqGmwNqAPXkfcvJD7upvjR5qbB/w/7CTxo8SP5hb6e7MlpCfhtxYcIqQLcg7GMfw7eNMGzRmr+If5j6sYi+dmWFngBLq6kYCaDgOJEQwHCicOFPTwT/DeE/xz80/Abafx4Cs/GqwikosgBtaBEBE3BjXwufj8Pv5HGjyK2yb6sAmkCt8oCdDn+L4ICs4Rx2t+xkbDaxfCf5uIvaT5hsbJnTvWirT4xobZY9cmQn2ayw7jDAvIj4oef7MryU9IauJSzWFrhRISCAEn2J43fRv4yDL/i+vIHpNBcI+EH538EP6KRI/9ZQyHggJ68AAGJwTwwFfRX8WjZJrff4CFwHVEonPBD+OHyHW+AXyUQiKnKZAFcZIHETpd0DcADk5gqOUldVfMYSPh3tjbHn1qBx0h2QtkCNEyp1Sj19kPibFECRIhtt5j8bDm+iB/qb7X4Bl9SbKjshtIFsF1Rg42jtPtmk00umUOU9slE4Sv40fw3BPzDNRyUUp4KW4dtP70A9TT+prsdE/ysLoC+eic7vhn4geMo87+9joMlEWiDXUvjhdrNsRhen6cdoA6uXmFnMcaNYvi/eOhuMv/VtRzEkpIK0m3C8gIsNfNKFgBl/eZVAK4bJB1rTHVLoOJ3mu6m8q8h0FXi4DYuL18IC3B2ntZNUvwhzjreht/jGg20tt56849Uf00HtyRJUMXSxGEd8JBMkKnRYPjKnJgf0sc2dKsk5o3TlvS7Iv/EfiYBks5bKExAyaXQki1w20kDEpLrpobAklT0JgubBT44wVlSPC84/0Jdslv1nea9JD88Xb0RASWZFT06tHtHkCDdAsCXGoTANZk/m/QlmcZQWQJfDFa71ZT931obv0TAAWVNINMRVBhqQNMF2hUgLqo9FBwn86oqr4Av7vNIflzvmfMvEXDAnSRBp0SCmluCBDW0pt2jrWzme7BvN90PtGdM1QEZf9VxXNl+7m2AXyTQk/Pp1i62QbIfPdH7uGCffs+UpNOJ50rztomEivLTTNnPjfCLBBRHrourJkw8dIlhcQkoZKMxLp3P6aZg/PC9jPlHmXrbU/Bvkp+RRairMaK2EAikImrRExU6a+nXv/4dvM2UfxX/1kbzLyux7IkOsAq4QHSk9RKU4Ge+NLFJ5YP/5h1Y0vJi+bEl/O3N5l8kMAJSPss6wenoodh+d5ay67THMDZTpSbT+CzkJGuS/BD5l/TXXrDKaPZo5xNQtrFI6bNLlQcTDZ6cqfjRf5+F/o1AlX+8fxnC/C+onD1jBQIw0+iwGAtnuBEJfiEc+OVz0oHSlucf1HxVfqh71QPVk5ubkxP4G/r95CQ4Oend9fCX8LXKKgItXT7ut6Q2YvwAQ838J7hjdlTn7D/LgjF4q+B3bFeaf2Z/AtDHx7eyRvkEODkElGCGSK/oicJIICVCBD+1OlcXYPyu0Wg8TEtyF5CCP7X/ulR+vq7oau5rZKwkWNGdtBGyBUeInVqR8E8Nk3cDXyTb9P8Is2EJzX1Q/n1Xit8bwF4Uw39wMJPOSqTNaCRFk5jtvWiEUjqs4oexrPfhr286Q9dJVzmZ/rqy/w9sJj8r8XObpiXQBlsSgQDLmwfeJYvdUHRY6nCGkfiQNMiSda5pGCD5aaL2W5MVvBoMf4H5T/RSS8CR42Grgj2hDvhiqsduEvxHQqRfwvh7oBLOshhA/Gi/kuVnDfw8T5tBQNrHokfqyn3JsqKeUkmk+MuodwztOW0/naVE+Bsb4z+4zLNCIzmrG20BIbZiTRYdMZF7JFSyqrRfYLfMoOLDKmFafhqiSLpr4Yebaw4BX85pRUAlgA4vegJ+sRJHItkauCkzsL7KAJHC+5eQYPWK668IqhiBLaCEY4hAhyeyJE/mN1wQ6HH8yF4oa4ByfCJ+HBs115p/LtdZBE7zRUgg4OLjaoIn7JIG8UgWeIFBCL6jn5Lwu+viZzFWMQJ7VImXic4tKQGI970kyYsUfgx5hNv5QvoX183A/6nwmTRIwClM4JGa0QeRAEma2Em7AW43caV+k4QB1gPIwIL710dXLz9wfPr7168zMlrwF/0Cj4F86MK6yyEwknXAutFtZB5ptiyCn6e2HfAR/MNV/YcEf24gc7cOATmeCfCm6qVciQXYridqsSSSoD9gEJLDBT74ybU92f6Lad+fdncDcXwXvpaz/bki5IAbK+35yc4cfkHE/0BmUup3EA68kW56KIuugn9VAU2/N+UTaIO9SPb8bnFZ81xwp68JflPo12uq9eqoJ3nStWEHOnjK/lusNyol1vlmVPFGqefXBFUh3h27YF/C30nV26MT6UTA3+jsZM1/09WNpt6w5G9kajwQarMq5zH3JFm/pLQDRneg9l1k8GnyAEOcesb8ZzVKudpU20F5RUQmEdhheS0hM9q4jiX50c3/rZQC+vzrmdh6rOC3QfUcjv3z4fBCHD9zSLMDTZxeLCaGOxkhkBSIzTjmLdHGVCc/AWnMCeihOetXuXdawd8B8yt9ZzitrmUUfTNXYKa0+TmKGeInYTD+p5QfcHnHOqsDuL2WD8q/JGXX9P5FOvt0w6DNpKnm1dyAJtUq+hajaYLSlakeyucdz1K9qFxJjmW/BZ8gftMwpIxdGr+RuwIOuFRi4iBXiU90BSapwqd0bKvzL+QM/gB/+5UewErWLj5PejU62fjRGRlbYxhZwj/TjEpBMQt/OsJeTDupGH6p3n5ZkXIeHdadnzQfSBXOvPk3r37GKUx1G7Dy80JqdppGxQv5hHuW/HQBGImV7+Z/4co3TrhPftBuYzNm7Up5+Pk5N9UIRVtr1QdYjc9WWi2NMcM/k/pNfLkncSpd4UK7VtlR/lz8PIuv6rDOisoVmlNLWyNbmlr8A6nfc6RkTI9Z4fWDtxh+AEekDQFnZlwvF7/BDvkoNTttWiinRsZCaNseio0G2vkHCn5e5ju7xnkH194nJ8iwQ7sCvxmXqAoortxAo8NKlbKbTkWiQro0/x1Sr25ZmpMpgi9Ql8p8LojptVIu/HUkHhdlBRFDrSQG7ZnagD5aVSdupfYNuRHjaqLBH+KberIIAE6ArQCMsw28A58JQ1yCKdsFdiQRKu85K0pMSmLCGrR9GX9Mzxz5Mn7Hyar6mcY5TljY9jW2SPxSoOvr0v7+/vb2sLRfKm2XtmOpH8wlvnRgrdyH1XYbMSRAEkTws70I4ve09UZd2YaUvpE42PAXzQLwvIAyfsg2qKOTB+02phAQ7RbE/xYXIhL8FxoXKwTayxjY+X3cng8HO09Cu02bwnCbHbkjkpoJ1Y+ItBIkExAMqfU7xC8FghD/G8381/TXMSyqrFgcL5foqDRpgdrWNirMNbuYrx7C0EuQ0nLmMG8Czv/vSiKfpG/lemMrC3/SpymZm7muWcrbl4qcYzJPanKb7av5BJgMofIGTSSbEn45YdvKKSuyDVyIB/RtgGKWL/kep60cYtBFY2kC1H2CbIM3bpvj543MKv4gOyB33fOYXwdAbH28r6lmJxe+SEdtVRXO/LCSpvceHRm23d/qqUY2migsMP94Zq9jU/Sm69eaBXA90YRyDWg7lajALpYmUGt/LUc34HfP/TON33EKzz9lwM7a41ZebTflkxRuwAUgLXM1dQG67Bjwqu51UAl3we9vwG91QXS3cPpfxv9tFX7cDT5pkKg3RvcAuDr8kltED/aBtq8cJc/YBID+FJPzBvwszj/H31WvsIAinNdjiPrxt3/M5/NJFWizWef80i+2VZKQTbMAPihKwHdshN9QGmFGIn7oGPpsknO7JG1mNj19o9S/yW7plGjwyL9RUu4DTT4icwVc8bQka6QagS0Nfmjtxyv6VJv2vXevP+Oq4ocC1NEeYjgobzmgMIHmYl9qksOmT8X/liL4YhjjTY+S2bL8IFtBxKyXuswiewE0BKRE/jEphI7AXlc8WOlTCZ4a+O5eb4NmK9dT8RvnZCraNfUkZDnHYJeAtpPelPD74FGDnyYesL/mrYvfA0KZXAoD0nvYwSDLhup1AC+BSfDjRDHEv6OXH9IijdoMvLU6xqB5uq4rgSTNdWsEqAscsA4B1y5d4a3/mMg/Lr8LBtkX8LN03RQuSHOd6Z+qXWrsWA60QIoAWYeOvxYBnBMxcfmrqcHP9q8HMW1oNIagaN3iHuAbTVKpoCYVoG6qR6UG1iMAGRybBt0Ue0A4nQ69PLJ/2aUH6VifaV4tt+EquKuFB37LUapJsF7lXRPf1MuMKn57XQJN++MvHL+wqVvsKr4FKBlqLsG8OoIUvPu8ZcD3cM1j9UoKdOrEZUcwFAXQJ1NWEEA5aVL+qoETCX9yGeJ/pG+IMOMjdKeHd69dBxdfN7c9j9M/WN+jpwZu09cZhbkClHktQ5PVDAT80MuuCcZWSrszCmcNfL2E2+lAuE2+Ndr05vfJMn2TlSl2raiXKRxEu76zCQGyouJ1CTJ+tAtcxKbmLjB0vek5t2fswn04rn9g9Olc/QM7IOmDSlSkz68QAaCWr0n5Swql9o6NrNtxG0fTSYn1CG5fj+fs5nfd7TAeC6YqqeuAVjvtudfzHIrlX4rfrwnu/lSb42RRcBzX0YjPDCPrkiF0jY3N8G+lrzNaHXSUcvAr5VPeHOwkG1KprruwxtDVvrSlmOMqm/9bzfyX73xnYwIq/h599TQUWpy9rEXIufBaNLxjHk4EtFtN3oLzLWguAalIHrHyF361W0m0eWGD4bGxyT1b6GKPKt+8v2u6XaDXGIBNCUjHrXf+pPJPX43Ecp542cta8OsTwFqxHe11fN+K4M8gIOPfoyvJizJRX8iIuutfNod8p3HiO/W0lxG3ijXjK4mtXu0Weh5y+WiPvpNwCA9fdZlsauy2wvXgL7i0VkJds1GxwwQCgVHAq9TycUEfpIqqB2FFTIui3YrcF2muvF3OiB8uhCC/52jEf7UHoW01AOAQPTimoh53BGL/A1ds+d59nH4YL+Oci+Xwy/FyLOYonIy7rDOz3pkE2g56nAPqtrKiS035ZZRycw/CR+n5DS72pSfv+KNi+Ikg9terxjt8jRh3utFF9LrpRx9b9BLlEsvqZkwEwx9o/hktghQs2Rja1nj60KhLfShX9cbDdIzr1MlFXAj+jfbu4+Lzzwg4YtSuwd92TrTXdV++VR/HYttPFN5wPB5Pp++m8I8L6hV5QnoLwX/U34TeWgM/IdB2Knr8/DZsB/yhv3B8pw/NiJIzWAw7aiLOfbKl3AsyGFst7Vtag6L6mxDoaY9bSLGoxlUXL/4ORprcwHCIrvob2rbSpIgfvlNpRcUPyqwUoYFubuU36mXcnY2vXkcMg1GhD3RqaFr6WU8xgF5vANYnwPyondnbGXtrnkDha5BKOCUfix9OBFY9rYtegF+ZXWa1S4tPgliDAPX7ofShwQybWhZ0su+/R8tAOMAJ1rrAjl8jt/ffDbIfvmN9W/8wHybQYojf1vzeH8yPTp+XyLjCnD+8IhzQB1dAtEHttofGLfqSvtFWv3WZ06qOgta1n36HCXRpuzR5KM9b2n+paZBa+QgOSGJ2eqP5nJv+rHWZ+9Ap5F8FAGxEAKtAmc144LS0SkAVYRCVVz0BJdoJW63ZYPC1fzoYzFqtcGf1k1DKhxudBRUIcJGp0TYXHQG0/+yGhQ8sWIXPZmw2/TIBq0ccEJbehhGdzjL20CK87IN08KO9fLA5gZCl4f/A/i3tN4g0J1byPMiNB34OAADPIPCNh764dylclZaHi3AXWuWXgR/NxOcAbEaAtSWgZyKBwy6vi2RLJXoe1otQSHm0GxHgrhCMBbipi27yfHKHUHim7KOnkW0uPQkB51CDJK8whR1K+MG91nMeaUee/wLACxDQnEULV+CnFPYGlxstgxW1emlHfGMRqqWektMFRd7bwYH02o91hOjR0zVrPgAvREA9j2kVDkrbGEV/DQ7M7as5ALwcAcjgjquk1e2DNZ4pjJ+vBE5m+GFd5RXgwwF6ZNYmT5hdlVaB79ibhTuXlyFa3jVVi3CAJFqh/gFw5AG5ffy8LycYgZcbJUklufO+/huNmEQ/Hg4GrbDb7ZYjOMrdbhi2Bqc0/+IELyQ5hSo0/xLjlcArgVcCrwReCbwSeCXwSuCVwCuB/7/xfyqwTlA1E6xHAAAAAElFTkSuQmCC"/></svg><i></i></div>
@@ -521,56 +375,35 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 </section>
 
 <section class="tab" id="t-ent">
- <h1 class="pdv-sr">Vendas</h1>
- <div class="pdv-status" id="pdv-live" data-st="local" role="status" hidden><i></i><span id="pdv-live-t"></span></div>
- <div class="card sv pdv-grid" id="a-venda">
-  <div class="pdv-main">
-   <div class="pdv-held" id="pdv-held" hidden></div>
-   <div class="pdv-find"><label class="sv-sr" for="pdv-q">Buscar produto por nome ou ler o código de barras</label><input id="pdv-q" type="search" autocomplete="off" autocapitalize="off" enterkeyhint="search" placeholder="Produto ou código de barras">
-    <input id="e-code" type="text" hidden tabindex="-1" aria-hidden="true" autocomplete="off"></div>
-   <div class="pdv-cats" id="pdv-cats" role="group" aria-label="Categorias" hidden></div>
-   <div class="pdv-res-h" id="pdv-res-h" hidden></div><div class="pdv-res" id="pdv-res" role="list" hidden></div>
-   <details class="pdv-qtyd" id="pdv-qtyd"><summary>Peso, quantidade ou escolher da lista</summary>
-   <div class="sv-add">
-     <div><label for="e-prod">Produto</label><select id="e-prod"><option value="">—</option></select></div>
-     <div><label for="e-qty">Qtd.</label><input id="e-qty" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
-     <div class="sv-addcell"><button class="gh sv-addbtn" id="e-add" type="button">Adicionar</button></div>
-    </div>
-   </details>
-   <p class="pdv-keys"><span><kbd>F2</kbd>buscar ou ler código</span><span><kbd>1–5</kbd>pagamento</span><span><kbd>F4</kbd>suspender</span><span><kbd>F9</kbd>finalizar</span></p>
+ <div class="pdv-head">
+  <div><div class="pdv-eyebrow">OPERAÇÃO DE VENDAS</div><h1>Frente de caixa <span class="pdv-live"><i></i> CAIXA ONLINE</span></h1><p>Registre produtos, aplique descontos e conclua pagamentos em um só lugar.</p></div>
+  <div class="pdv-shortcuts"><span><kbd>LEITOR</kbd> Código de barras</span><span><kbd>1–5</kbd> Formas de pagamento</span></div>
+ </div>
+ <div class="pdv-strip"><div><b>01</b><span>Identifique os produtos</span></div><div><b>02</b><span>Confira o total</span></div><div><b>03</b><span>Receba e finalize</span></div></div>
+ <div class="card sv" id="a-venda"><h2>🛒 Nova venda <small class="pdv-secure">VENDA SEGURA</small></h2>
+  <div class="sv-h"><span class="sv-n">1</span>Produtos</div>
+  <label class="sv-sr" for="e-code">Código de barras ou SKU (leitor ou digitação)</label><input id="e-code" autocomplete="off" autocapitalize="characters" placeholder="🔎 Passe o leitor ou digite o código">
+  <div class="sv-add"><div><label for="e-prod">Produto</label><select id="e-prod"><option value="">—</option></select></div><div><label for="e-qty">Qtd.</label><input id="e-qty" type="number" min="1" step="1" value="1" inputmode="numeric"></div></div>
+  <button class="gh sv-addbtn" id="e-add" type="button">+ Adicionar item</button>
+  <div id="e-cart"></div>
+  <div class="sv-h"><span class="sv-n">2</span>Valor</div>
+  <div class="sv-total"><label for="e-val">Total da venda (R$)</label><input id="e-val" type="number" step="0.01" inputmode="decimal" placeholder="0,00"><small>Preenchido sozinho ao adicionar itens. Para venda sem produto cadastrado, digite o valor.</small></div>
+  <label for="e-disc">Desconto (R$, opcional)</label><input id="e-disc" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
+  <div class="sv-h"><span class="sv-n">3</span>Pagamento</div>
+  <div class="sv-pay" id="sv-pay" role="group" aria-label="Forma de pagamento">
+   <button type="button" data-m="Pix">📲 Pix</button><button type="button" data-m="Dinheiro">💵 Dinheiro</button><button type="button" data-m="Cartão">💳 Cartão</button><button type="button" data-m="Futuro">📅 Parcelado</button><button type="button" data-m="Fiado">📒 Fiado</button>
   </div>
-  <div class="pdv-side">
-   <div class="pdv-tk">
-    <div class="pdv-tk-h"><b>Venda atual</b><span id="pdv-cn"></span><button class="sm gh" id="pdv-clear" type="button" hidden>Limpar</button></div>
-    <div id="e-cart" aria-live="polite"></div>
-    <details class="pdv-manual" id="pdv-manuald"><summary>Venda sem produto cadastrado</summary><label for="e-val" id="pdv-val-l">Valor da venda (R$)</label><input id="e-val" type="number" step="0.01" inputmode="decimal" placeholder="0,00"></details>
-    <div class="pdv-sum" id="pdv-sum"></div>
-    <details class="pdv-discd" id="pdv-discd"><summary>Aplicar desconto</summary><div class="f2"><div><label for="e-disc">Em reais (R$)</label><input id="e-disc" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></div><div><label for="pdv-dpct">Em porcentagem (%)</label><input id="pdv-dpct" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="0"></div></div></details>
-    <div class="pdv-total"><span>Total</span><strong id="pdv-total">R$ 0,00</strong></div>
-    <div class="pdv-err" id="pdv-err" role="alert" hidden></div>
-   </div>
-   <div class="pdv-pay">
-    <div class="pdv-pay-h">Forma de pagamento</div>
-    <div class="sv-pay" id="sv-pay" role="group" aria-label="Forma de pagamento">
-     <button type="button" data-m="Pix"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/><path d="M12 8l4 4-4 4-4-4z"/></svg></span><span>Pix</span><kbd>1</kbd></button><button type="button" data-m="Dinheiro"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/></svg></span><span>Dinheiro</span><kbd>2</kbd></button><button type="button" data-m="Cartão"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h3"/></svg></span><span>Cartão</span><kbd>3</kbd></button><button type="button" data-m="Futuro"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span>Parcelado</span><kbd>4</kbd></button><button type="button" data-m="Fiado"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h11A1.5 1.5 0 0 1 18.5 5v14a1.5 1.5 0 0 1-1.5 1.5H6z"/><path d="M6 3.5v17M10 8.5h5M10 12.5h5"/></svg></span><span>Fiado</span><kbd>5</kbd></button>
-    </div>
-    <select id="e-met" style="display:none" tabindex="-1" aria-hidden="true"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option value="Futuro">Parcelado/Futuro</option><option value="Fiado">Fiado</option></select>
-    <button class="gh" id="e-pix" type="button" style="margin-top:8px">Mostrar QR Pix</button>
-    <div class="pdv-cash" id="pdv-cash" hidden>
-     <label for="pdv-recv">Valor recebido (R$)</label><input id="pdv-recv" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
-     <div class="pdv-quick" id="pdv-quick"></div>
-     <div class="pdv-change" id="pdv-change" aria-live="polite">Troco: –</div>
-    </div>
-    <div id="e-dueBox" style="display:none"><label for="e-due">Data de vencimento (obrigatória)</label><input id="e-due" type="date"><div id="e-parBox" style="display:none"><label for="e-par">Nº de parcelas (vencimentos mensais)</label><input id="e-par" type="number" min="1" max="24" value="1" inputmode="numeric"></div><p class="k">Fica em Recebimentos e só entra no caixa quando for pago.</p></div>
-    <details class="sv-more"><summary>Cliente, data e observação <small>(fiado e parcelado pedem cliente)</small></summary>
-     <label for="e-cli-sel">Cliente cadastrado</label><select id="e-cli-sel"><option value="">— Escolher cliente cadastrado —</option></select>
-     <div class="f2"><div><label for="e-cli">Ou digite o nome</label><input id="e-cli" list="cl-dl"><datalist id="cl-dl"></datalist></div><div><label for="e-tel">WhatsApp</label><input id="e-tel" inputmode="tel" placeholder="(11) 99999-9999"></div></div>
-     <div class="f2"><div><label for="e-date">Data da venda</label><input id="e-date" type="date"></div><div><label for="e-desc">Descrição</label><input id="e-desc" placeholder="Ex.: Venda de bolo"></div></div>
-    </details>
-   </div>
-   <div class="sv-bar"><button class="gh pdv-holdbtn" id="pdv-hold" type="button" disabled aria-label="Suspender venda" title="Suspender venda (F4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button><button id="e-save" type="button">Finalizar venda</button></div>
-   <div class="row2" id="e-pending-row" style="display:none"><button id="e-retry" class="amb" type="button">↻ Retomar venda pendente</button></div><p class="k" id="e-remote-status" aria-live="polite">Com a conta conectada, a venda é confirmada na nuvem antes de entrar no caixa.</p>
-  </div>
+  <select id="e-met" style="display:none" tabindex="-1" aria-hidden="true"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option value="Futuro">Parcelado/Futuro</option><option value="Fiado">Fiado</option></select>
+  <button class="gh" id="e-pix" type="button" style="margin-top:8px">📲 Mostrar QR Pix</button>
+  <div id="e-dueBox" style="display:none"><label for="e-due">Data de vencimento (obrigatória)</label><input id="e-due" type="date"><div id="e-parBox" style="display:none"><label for="e-par">Nº de parcelas (vencimentos mensais)</label><input id="e-par" type="number" min="1" max="24" value="1" inputmode="numeric"></div><p class="k">Fica em Recebimentos e só entra no caixa quando for pago.</p></div>
+  
+  <details class="sv-more"><summary>Cliente, data e observação <small>(opcional)</small></summary>
+   <label for="e-cli-sel">Cliente cadastrado</label><select id="e-cli-sel"><option value="">— Escolher cliente cadastrado —</option></select>
+   <div class="f2"><div><label for="e-cli">Ou digite o nome</label><input id="e-cli" list="cl-dl"><datalist id="cl-dl"></datalist></div><div><label for="e-tel">WhatsApp</label><input id="e-tel" inputmode="tel" placeholder="(11) 99999-9999"></div></div>
+   <div class="f2"><div><label for="e-date">Data da venda</label><input id="e-date" type="date"></div><div><label for="e-desc">Descrição</label><input id="e-desc" placeholder="Ex.: Venda de bolo"></div></div>
+  </details>
+  <div class="sv-bar"><button id="e-save" type="button">Finalizar venda</button></div>
+  <div class="row2" id="e-pending-row" style="display:none"><button id="e-retry" class="amb" type="button">↻ Retomar venda pendente</button></div><p class="k" id="e-remote-status" aria-live="polite">Com a conta conectada, a venda é confirmada na nuvem antes de entrar no caixa.</p>
  </div>
 </section>
 
@@ -699,7 +532,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 <nav id="nav" aria-label="Navegação principal">
  <div class="nav-brand"><img class="nav-logo" src="m7-logo.png" width="42" height="42" alt="Logo do Sistema de Gestão"><div><b>Sistema de Gestão</b></div></div>
  <div class="nav-grp" data-grp="0"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Visão geral<i>▾</i></div><div class="nav-items"><button data-go="res"><span>📊</span>Resumo</button></div></div>
- <div class="nav-grp" data-grp="1"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Vendas<i>▾</i></div><div class="nav-items"><button data-go="ent" data-scroll="a-venda"><span>🧾</span>Vendas</button><button data-go="rec"><span>⏳</span>Fiados e recebimentos</button><button data-go="orc"><span>🧾</span>Orçamentos e encomendas</button></div></div>
+ <div class="nav-grp" data-grp="1"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Vendas<i>▾</i></div><div class="nav-items"><button data-go="ent" data-scroll="a-venda"><span>🧾</span>PDV · Frente de caixa</button><button data-go="rec"><span>⏳</span>Fiados e recebimentos</button><button data-go="orc"><span>🧾</span>Orçamentos e encomendas</button></div></div>
  <div class="nav-grp" data-grp="2"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Compras<i>▾</i></div><div class="nav-items"><button data-go="comp" data-scroll="sup-box"><span>🏭</span>Fornecedores</button><button data-go="comp" data-scroll="a-pedido"><span>🛒</span>Novo pedido</button><button data-go="comp" data-scroll="a-recebimentos"><span>📦</span>Pedidos e recebimentos</button><button data-go="comp" data-scroll="a-pagar"><span>💳</span>Contas a pagar</button><button data-go="comp" data-scroll="a-devolucoes"><span>↩️</span>Devoluções</button></div></div>
  <div class="nav-grp" data-grp="3"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Financeiro<i>▾</i></div><div class="nav-items"><button data-go="gas"><span>💸</span>Gastos</button><button data-go="rel" data-rel="cx" data-scroll="a-caixa"><span>🏧</span>Fechamento de caixa</button><button data-go="rel" data-rel="fin"><span>📈</span>Relatórios</button></div></div>
  <div class="nav-grp" data-grp="4"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Cadastros<i>▾</i></div><div class="nav-items"><button data-go="cad" data-scroll="a-loja"><span>🏪</span>Minha loja</button><button data-go="cad" data-scroll="a-pix"><span>📲</span>Pix</button><button data-go="cad" data-scroll="a-clientes"><span>👥</span>Clientes</button><button data-go="cad" data-scroll="a-produtos"><span>📦</span>Produtos</button><button data-go="cad" data-scroll="a-impressora"><span>🖨️</span>Impressora</button></div></div>
@@ -1661,7 +1494,6 @@ function buildSalePlan(input,state,idFactory){
  }
  const operationId=input.operationId||idFactory();
  const receipt={id:operationId,desc:description,amount:centsToMoney(totalCents),date,method,client:customer,tel:phone,disc:centsToMoney(discountCents),subtotal:centsToMoney(subtotalCents),items:items.map(i=>({name:i.name,qty:i.qty,unit_price:centsToMoney(i.unit_price_cents),line_total:centsToMoney(i.line_total_cents)}))};
- if(method==="Dinheiro"&&input.cashReceived!=null&&input.cashReceived!==""){try{const rcv=moneyToCents(input.cashReceived,"Valor recebido");if(rcv>=totalCents){receipt.cash_received=centsToMoney(rcv);receipt.change=centsToMoney(rcv-totalCents)}}catch(_){}}
  if(method==="Fiado"||method==="Futuro"){
   const due=String(input.due||"");
   if(!/^\d{4}-\d{2}-\d{2}$/.test(due)||new Date(due+"T00:00:00Z").toISOString().slice(0,10)!==due)throw Error("Informe uma data de vencimento válida.");
@@ -1751,7 +1583,6 @@ $("e-save").onclick=async()=>{
    discount:$("e-disc").value.trim()===""?0:$("e-disc").value,
    date:$("e-date").value,
    method:$("e-met").value,
-   cashReceived:$("e-met").value==="Dinheiro"&&$("pdv-recv").value.trim()!==""?$("pdv-recv").value:undefined,
    due:$("e-due").value,
    installments:$("e-par").value,
    customer:$("e-cli").value,
@@ -1761,8 +1592,8 @@ $("e-save").onclick=async()=>{
   if(!creditCheck(saleInput))throw Error("Venda não realizada: limite de fiado excedido.");
   if(isCompanyWorkspace()){
    await startRemoteSale(saleInput);
-   ["e-desc","e-val","e-cli","e-cli-sel","e-tel","e-due","e-disc","pdv-recv","pdv-dpct"].forEach(id=>$(id).value="");
-   $("e-prod").value="";$("e-qty").value=1;syncQtyField();$("e-par").value=1;$("e-met").value="Pix";$("e-dueBox").style.display="none";CART=[];drawCart();go("ent");
+   ["e-desc","e-val","e-cli","e-cli-sel","e-tel","e-due","e-disc"].forEach(id=>$(id).value="");
+   $("e-prod").value="";$("e-qty").value=1;syncQtyField();$("e-par").value=1;$("e-met").value="Pix";$("e-dueBox").style.display="none";CART=[];drawCart();go("res");
    return;
   }
   const plan=buildSalePlan(saleInput,S,uid);
@@ -1770,9 +1601,9 @@ $("e-save").onclick=async()=>{
   localStorage.setItem(activeStorageKey,JSON.stringify(plan.state));
   S=plan.state;rcpt=plan.receipt;
   toast(plan.receivable?"Venda lançada em Recebimentos.":"Venda registrada no caixa.");
-  ["e-desc","e-val","e-cli","e-cli-sel","e-tel","e-due","e-disc","pdv-recv","pdv-dpct"].forEach(id=>$(id).value="");
+  ["e-desc","e-val","e-cli","e-cli-sel","e-tel","e-due","e-disc"].forEach(id=>$(id).value="");
   $("e-prod").value="";$("e-qty").value=1;syncQtyField();$("e-par").value=1;$("e-met").value="Pix";
-  $("e-dueBox").style.display="none";CART=[];drawCart();go(plan.receivable?"rec":"ent");if(rcpt)showRec(rcpt);
+  $("e-dueBox").style.display="none";CART=[];drawCart();go(plan.receivable?"rec":"res");if(rcpt)showRec(rcpt);
  }catch(error){toast(error?.message||"Não foi possível registrar a venda.");}
  finally{saleSaving=false;button.disabled=false;}
 };
@@ -1849,7 +1680,7 @@ $("p-copy").onclick=()=>{
 function canVoidExpenses(){return ["owner","admin","manager"].includes(activeCompanyRole)}
 function mov(t){const pos=t.type==="in",voided=t.status==="void";return `<div class="it"><div><b>${esc(t.desc)}</b><small>${esc(D(t.date))} · ${pos?esc(t.method||"Entrada"):esc(t.cat)}${t.client?" · "+esc(t.client):""}${voided?" · ESTORNADA":""}</small>${voided&&t.void_reason?`<small>Motivo: ${esc(t.void_reason)}</small>`:""}<span class="acts" style="margin-top:4px">${pos?`<button class="sm gh" data-rec="${esc(t.id)}">🧾 Recibo</button>`:""}${!voided&&(t.sale_id||t.receivable_id||t.items?.length)?"":(!voided&&!t.remote_expense?`<button class="sm gh" data-edit="${esc(t.id)}">✎ Editar</button>`:"")}${t.remote_expense&&!voided&&canVoidExpenses()?`<button class="sm gh" data-void-expense="${esc(t.id)}">Estornar</button>`:""}</span></div><div class="amt ${pos?"g":voided?"a":"r"}">${pos?"+":voided?"":"– "}${R(t.amount)}</div></div>`}
 
-function render(){try{if(typeof drawWeek==="function")drawWeek()}catch(e){}try{if(window.pdvRefresh)pdvRefresh()}catch(e){}if(document.body.dataset.tab==="rel"&&typeof estRender==="function"&&$("rel-est")&&$("rel-est").style.display!=="none")estRender();if(document.body.dataset.tab==="orc"&&typeof oqRefresh==="function")oqRefresh();if(typeof renderOnb==="function"){renderOnb();fillStmt();wipeSync();listFilter("pr-list","pr-q");listFilter("c-list","c-q")}
+function render(){try{if(typeof drawWeek==="function")drawWeek()}catch(e){}if(document.body.dataset.tab==="rel"&&typeof estRender==="function"&&$("rel-est")&&$("rel-est").style.display!=="none")estRender();if(document.body.dataset.tab==="orc"&&typeof oqRefresh==="function")oqRefresh();if(typeof renderOnb==="function"){renderOnb();fillStmt();wipeSync();listFilter("pr-list","pr-q");listFilter("c-list","c-q")}
  updatePendingSaleUI();updatePendingReceiptUI();
  const td=today(),mo=td.slice(0,7);cad();cx(true);
  const inn=S.tx.filter(t=>t.type==="in"),allOut=S.tx.filter(t=>t.type==="out"),out=allOut.filter(t=>t.status!=="void");
@@ -2150,17 +1981,16 @@ function fillProd(quiet){const p=S.pr.find(x=>x.id===$("e-prod").value);if(!p)re
 $("e-prod").onchange=()=>{syncQtyField();const p=S.pr.find(x=>x.id===$("e-prod").value);if(p&&isFractional(p)&&!CART.length){$("e-desc").value=p.name;$("e-val").value=""}fillProd(true)};$("e-qty").onchange=()=>{if($("e-prod").value)fillProd()};$("e-qty").oninput=()=>{if($("e-prod").value&&!CART.length)fillProd(true)};
 let CART=[];
 function drawCart(){const sub=sum(CART.map(i=>lineVal(i.price,i.qty))),dc=parseFloat($("e-disc").value)||0;
- $("e-cart").innerHTML=CART.length?CART.map((i,x)=>`<div class="it pdv-line"><div class="pdv-li"><b>${esc(i.name)}</b><small>${isFractional(i)?esc(qtyText(i.qty,i))+" × "+R(i.price)+"/"+esc(unitOf(i).toLowerCase()):Number(i.qty)+" × "+R(i.price)}</small></div><div class="amt">${R(lineVal(i.price,i.qty))}</div><div class="pdv-qty">${isFractional(i)?"":`<button type="button" data-cq="${x}" data-d="-1" aria-label="Diminuir quantidade de ${esc(i.name)}"${i.qty<=1?" disabled":""}>−</button><span aria-label="Quantidade">${Number(i.qty)}</span><button type="button" data-cq="${x}" data-d="1" aria-label="Aumentar quantidade de ${esc(i.name)}">+</button>`}</div><button class="rm" type="button" data-ci="${x}" aria-label="Remover ${esc(i.name)} da venda" title="Remover item">✕</button></div>`).join(""):"";
- if(CART.length){$("e-desc").value=CART.map(lineLabel).join(", ");$("e-val").value=Math.max(0,sub-dc).toFixed(2)}
- if(window.pdvRefresh)pdvRefresh()}
+ $("e-cart").innerHTML=CART.length?CART.map((i,x)=>`<div class="it"><div>${isFractional(i)?esc(qtyText(i.qty,i)):Number(i.qty)+"x"} ${esc(i.name)}<small>${R(i.price)} ${isFractional(i)?"por "+unitOf(i).toLowerCase():"cada"}</small></div><div class="amt">${R(lineVal(i.price,i.qty))} <button class="sm gh" data-ci="${x}" aria-label="Remover ${esc(i.name)} da venda" title="Remover item">✕</button></div></div>`).join("")+`<div class="it"><b>Subtotal</b><b>${R(sub)}</b></div>`:"";
+ if(CART.length){$("e-desc").value=CART.map(lineLabel).join(", ");$("e-val").value=Math.max(0,sub-dc).toFixed(2)}}
 $("e-add").onclick=()=>{const p=S.pr.find(x=>x.id===$("e-prod").value);if(!p)return toast("Escolha um produto");const q=readQty(p);if(!q)return toast(qtyErr(p));const f=CART.find(i=>i.id===p.id);if(f)f.qty=round3(f.qty+q);else CART.push({id:p.id,name:p.name,price:p.price,cost:p.cost,unit:p.unit||"UN",qty:q});$("e-prod").value="";$("e-qty").value=1;syncQtyField();drawCart()};
-$("e-cart").onclick=e=>{const b=e.target.closest("[data-ci]");if(b){CART.splice(+b.dataset.ci,1);if(!CART.length){$("e-val").value="";$("e-desc").value=""}drawCart()}};
+$("e-cart").onclick=e=>{const b=e.target.closest("[data-ci]");if(b){CART.splice(+b.dataset.ci,1);drawCart()}};
 $("e-disc").oninput=drawCart;
 $("e-cli-sel").onchange=()=>{$("e-cli").value=$("e-cli-sel").value;$("e-cli").onchange()};
 $("e-cli").oninput=()=>{const v=$("e-cli").value;$("e-cli-sel").value=[...$("e-cli-sel").options].some(o=>o.value===v)?v:""};
 $("e-cli").onchange=()=>{const c=S.cl.find(x=>x.status!=="inactive"&&x.name.toLowerCase()===$("e-cli").value.trim().toLowerCase());if(c)$("e-tel").value=c.tel||""};
 function showRec(t){
- RT=`${S.shop||"Sistema de Gestão"}\nRECIBO Nº ${t.id.slice(-5).toUpperCase()}\n\nCliente: ${t.client||"Consumidor"}\nReferente a: ${t.desc}\n${t.disc>0?"Desconto: "+R(t.disc)+"\n":""}Valor: ${R(t.amount)}\nData: ${D(t.date)}\nForma: ${t.method||"—"}\n${t.cash_received!=null?"Recebido: "+R(t.cash_received)+"\nTroco: "+R(t.change||0)+"\n":""}\nObrigado pela preferência! 😊`;
+ RT=`${S.shop||"Sistema de Gestão"}\nRECIBO Nº ${t.id.slice(-5).toUpperCase()}\n\nCliente: ${t.client||"Consumidor"}\nReferente a: ${t.desc}\n${t.disc>0?"Desconto: "+R(t.disc)+"\n":""}Valor: ${R(t.amount)}\nData: ${D(t.date)}\nForma: ${t.method||"—"}\n\nObrigado pela preferência! 😊`;
  $("rc-body").textContent=RT;$("rc-tel").value=t.tel||"";if(typeof thermalOnReceipt==="function")thermalOnReceipt(t);$("rdlg").showModal()}
 document.addEventListener("click",e=>{const r=e.target.closest("[data-rec]");if(r){const t=S.tx.find(x=>x.id===r.dataset.rec);if(t)showRec(t)}});
 $("rc-x").onclick=()=>$("rdlg").close();
@@ -3124,7 +2954,7 @@ pixLoadFields();if(typeof thermalLoadFields==="function")thermalLoadFields();syn
 
 
 /* ===== Comercial: termos, primeiros passos, suporte, extrato do cliente e planilha CSV ===== */
-const APP_VERSION="v106";let M7_SUPPORT_WHATS="5548991637371";
+const APP_VERSION="v102";let M7_SUPPORT_WHATS="5548991637371";
 const TERMS_KEY="m7:terms:v2";
 const TERMS_HTML=`<h3>Termos de Uso</h3><p><small>Versão 2 · atualizada em dezembro de 2026</small></p>
 <p><b>1. O que é o sistema.</b> Aplicativo de gestão para pequenos comércios (vendas, estoque, fiado, gastos e caixa), fornecido por Gilberto Barbosa.</p>
@@ -4344,327 +4174,5 @@ input,select,textarea,#m7-login-gate .gate-form input,#a-conexao #sb-email,#a-co
   if(!g("imp-s2").hidden){step(1);g("imp-next").hidden=true;g("imp-back").textContent="Cancelar";g("imp-file").value="";return}
   g("impdlg").close();
  };
-})();
-</script>
-
-<script id="m7-pdv-v103">
-/* v103: PDV profissional — busca rápida, resumo ao vivo, desconto em %, troco, atalhos de teclado */
-(()=>{
- const g=id=>document.getElementById(id);
- const need=["pdv-q","pdv-res","e-code","e-prod","e-qty","e-add","e-cart","e-val","e-disc","pdv-dpct","e-met","e-save","pdv-recv"];
- if(need.some(id=>!g(id)))return;
- const fine=matchMedia("(pointer:fine)").matches;
- if(fine)g("pdv-q").placeholder="Buscar produto ou ler código de barras (F2)"
- const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
- const activeProducts=()=>(S.pr||[]).filter(p=>p.status!=="inactive");
- const cents=v=>moneyToCents(v,"Valor");
- let internal=false,inRefresh=false;
-
- /* ---- totais (mesma regra de buildSalePlan) ---- */
- function totals(){
-  let sub=0,err="";
-  try{
-   const sel=S.pr.find(x=>x.id===g("e-prod").value),q=readQty(sel);
-   if(CART.length)sub=CART.reduce((t,i)=>t+mulCents(cents(i.price),i.qty),0);
-   else if(sel&&q)sub=mulCents(cents(sel.price),q);
-   else if(g("e-val").value.trim()!=="")sub=cents(g("e-val").value);
-  }catch(e){err=e.message}
-  let dc=0;
-  try{dc=g("e-disc").value.trim()===""?0:cents(g("e-disc").value)}catch(e){err=err||e.message}
-  if(!err&&dc>sub)err="O desconto não pode superar o subtotal.";
-  return{sub,dc,total:err?0:Math.max(0,sub-dc),err};
- }
- const brl=c=>R(c/100);
-
- /* ---- busca / mais vendidos ---- */
- function topSellers(){
-  const m=new Map();
-  (S.tx||[]).forEach(t=>{if(t.status==="void"||!Array.isArray(t.items))return;t.items.forEach(i=>{if(i.product_id==null)return;const k=String(i.product_id);m.set(k,(m.get(k)||0)+(Number(i.qty)||0))})});
-  return[...m].sort((a,b)=>b[1]-a[1]).map(([k])=>(S.pr||[]).find(p=>String(p.id)===k)).filter(p=>p&&p.status!=="inactive").slice(0,8);
- }
- function search(q){
-  const toks=norm(q).split(/\s+/).filter(Boolean);
-  if(!toks.length)return[];
-  return activeProducts().filter(p=>{const h=norm([p.name,p.sku,p.barcode,p.category].join(" "));return toks.every(t=>h.includes(t))});
- }
- const catOf=p=>String(p.category||"").trim();
- let cat="",showAll=false;
- const PAL=[210,195,165,35,265,345];
- function tint(name){let h=0;for(const c of String(name))h=(h*31+c.charCodeAt(0))>>>0;return"hsl("+PAL[h%PAL.length]+" 68% 42%)"}
- function mono(name){const w=String(name||"").split(/\s+/).filter(x=>x.length>2||/^\d/.test(x));const t=(w.length?w:String(name||"?").split(/\s+/)).slice(0,2).map(x=>x[0]).join("");return t.toUpperCase()}
- function chip(p){
-  const frac=isFractional(p),n=p.stock==null?null:Number(p.stock),low=p.min_stock!=null?Number(p.min_stock):3;
-  const st=n==null?"":n<=0?'<span class="ps z">Sem estoque</span>':n<=low?'<span class="ps w">Restam '+esc(String(round3(n)))+'</span>':"";
-  return `<button type="button" data-pid="${esc(String(p.id))}" role="listitem"><i class="mg" style="--tint:${tint(p.name)}">${esc(mono(p.name))}</i><span class="pn">${esc(p.name)}</span><span class="pp">${R(p.price)}${frac?"<small>/"+esc(unitOf(p).toLowerCase())+"</small>":""}</span>${st}</button>`;
- }
- function catalog(){
-  const rank=new Map(topSellers().map((p,i)=>[String(p.id),i]));
-  return activeProducts().slice().sort((a,b)=>{const ra=rank.has(String(a.id))?rank.get(String(a.id)):99,rb=rank.has(String(b.id))?rank.get(String(b.id)):99;return ra-rb||String(a.name).localeCompare(String(b.name),"pt-BR")});
- }
- function drawCats(){
-  const box=g("pdv-cats"),cats=[...new Set(activeProducts().map(catOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
-  if(cat&&!cats.includes(cat))cat="";
-  const html=cats.length<2?"":[""].concat(cats).map(c=>`<button type="button" data-cat="${esc(c)}"${c===cat?' class="on" aria-pressed="true"':' aria-pressed="false"'}>${c?esc(c):"Todos"}</button>`).join("");
-  if(box.innerHTML!==html)box.innerHTML=html;box.hidden=!html;
- }
- function drawResults(){
-  drawCats();
-  const q=g("pdv-q").value.trim(),box=g("pdv-res"),h=g("pdv-res-h");
-  let list,title="",more=0;
-  if(q){const all=search(q);list=all.slice(0,12);title=all.length?all.length+" produto"+(all.length>1?"s":"")+" encontrado"+(all.length>1?"s":"")+(all.length>12?" (mostrando 12)":""):"Nenhum produto encontrado"}
-  else{let all=catalog();if(cat)all=all.filter(p=>catOf(p)===cat);const lim=showAll?200:12;list=all.slice(0,lim);title=all.length?cat:"";if(all.length>lim)more=all.length}
-  const html=list.map(chip).join("")+(more?`<button type="button" class="more" data-more>Ver todos os ${more} produtos</button>`:"");
-  if(h.textContent!==title)h.textContent=title;h.hidden=!title;
-  if(box.innerHTML!==html)box.innerHTML=html;box.hidden=!list.length;
- }
- function addProduct(p){
-  const sel=g("e-prod");sel.value=p.id;
-  if(sel.value!==String(p.id))return toast("Produto indisponível para venda.");
-  sel.dispatchEvent(new Event("change"));
-  if(p.stock!=null&&Number(p.stock)<=0)toast("Atenção: "+p.name+" está com estoque zerado no cadastro.");
-  if(isFractional(p)){g("pdv-qtyd").open=true;g("e-qty").focus();g("e-qty").select&&g("e-qty").select();return toast(p.name+(isWeightKg(p)?": digite o peso em gramas.":": digite a quantidade."))}
-  g("e-qty").value="1";g("e-add").click();toast("Adicionado: "+p.name);
- }
- g("pdv-cats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;showAll=false;drawResults()});
- g("pdv-res").addEventListener("click",e=>{if(e.target.closest("[data-more]")){showAll=true;return drawResults()}const b=e.target.closest("[data-pid]");if(!b)return;const p=(S.pr||[]).find(x=>String(x.id)===b.dataset.pid);if(p)addProduct(p)});
- g("pdv-q").addEventListener("input",drawResults);
- g("pdv-q").addEventListener("keydown",e=>{
-  if(e.key==="Escape"){g("pdv-q").value="";drawResults();return}
-  if(e.key!=="Enter")return;e.preventDefault();
-  const v=g("pdv-q").value.trim();if(!v)return;
-  const lv=v.toLowerCase(),list=search(v);
-  const p=activeProducts().find(x=>String(x.barcode||"")===v||String(x.sku||"").toLowerCase()===lv)||list[0];
-  if(!p)return toast(/^\d{6,}$/.test(v)?"Nenhum produto com o código "+v+".":"Nenhum produto encontrado.");
-  addProduct(p);g("pdv-q").value="";drawResults();
- });
- g("pdv-q").addEventListener("change",()=>{
-  const v=g("pdv-q").value.trim();if(!v)return;const lv=v.toLowerCase();
-  const p=activeProducts().find(x=>String(x.barcode||"")===v||String(x.sku||"").toLowerCase()===lv);
-  if(p){addProduct(p);g("pdv-q").value="";drawResults()}
- });
-
- /* ---- peso/quantidade: Enter adiciona; recolhe quando a venda recebe o item ---- */
- let snap="";const sig=()=>CART.map(i=>i.id+":"+i.qty).join("|");
- g("e-add").addEventListener("click",()=>{snap=sig()},true);
- g("e-add").addEventListener("click",()=>{if(sig()!==snap){g("pdv-qtyd").open=false;if(fine)g("pdv-q").focus()}});
- g("e-qty").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();g("e-add").click()}});
-
- /* ---- carrinho: +/−, limpar ---- */
- g("e-cart").addEventListener("click",e=>{
-  const b=e.target.closest("[data-cq]");if(!b)return;
-  const i=CART[+b.dataset.cq];if(!i)return;
-  const d=+b.dataset.d,nq=Number(i.qty)+d;if(nq<1)return;
-  if(d>0){const p=S.pr.find(x=>x.id===i.id);if(p&&p.stock!=null&&nq>Number(p.stock))toast("Atenção: estoque cadastrado de "+p.name+" é "+round3(Number(p.stock))+".")}
-  i.qty=nq;drawCart();
- });
- g("pdv-clear").addEventListener("click",()=>{
-  if(!CART.length)return;
-  if(!confirm("Remover todos os itens do carrinho?"))return;
-  CART=[];["e-val","e-desc","e-disc","pdv-dpct","pdv-recv"].forEach(id=>g(id).value="");
-  g("e-prod").value="";g("e-qty").value=1;syncQtyField();drawCart();
- });
-
- /* ---- desconto em % ---- */
- function setDisc(val){const e=g("e-disc");if(e.value===val)return;e.value=val;internal=true;e.dispatchEvent(new Event("input"));internal=false}
- function applyPct(){
-  const raw=g("pdv-dpct").value.trim();
-  if(raw==="")return;
-  const v=parseFloat(raw);
-  if(!(v>0))return setDisc("");
-  const dc=Math.round(totals().sub*Math.min(v,100)/100);
-  setDisc(dc?(dc/100).toFixed(2):"");
- }
- g("pdv-dpct").addEventListener("input",()=>{if(g("pdv-dpct").value.trim()===""){setDisc("");return}applyPct()});
- g("e-disc").addEventListener("input",()=>{if(!internal)g("pdv-dpct").value=""});
-
- /* ---- dinheiro: valor recebido e troco ---- */
- function suggestions(total){
-  const out=new Set([total]);
-  [500,1000,2000,5000,10000,20000].forEach(n=>{const v=Math.ceil(total/n)*n;if(v>total)out.add(v)});
-  return[...out].sort((a,b)=>a-b).slice(0,5);
- }
- function drawCash(t){
-  const cash=g("e-met").value==="Dinheiro";g("pdv-cash").hidden=!cash;if(!cash)return;
-  const quick=g("pdv-quick"),ch=g("pdv-change");
-  quick.innerHTML=t.total>0?suggestions(t.total).map((v,i)=>`<button type="button" data-v="${(v/100).toFixed(2)}">${i===0&&v===t.total?"Valor exato":R(v/100)}</button>`).join(""):"";
-  const raw=g("pdv-recv").value.trim();ch.className="pdv-change";
-  if(raw===""||t.total<=0){ch.textContent="Troco: –";return}
-  let rc;try{rc=cents(raw)}catch(e){ch.textContent="Valor recebido inválido";ch.classList.add("bad");return}
-  if(rc>=t.total){ch.textContent="Troco: "+brl(rc-t.total);ch.classList.add("ok")}
-  else{ch.textContent="Faltam "+brl(t.total-rc);ch.classList.add("bad")}
- }
- g("pdv-quick").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;g("pdv-recv").value=b.dataset.v;refresh()});
- g("pdv-recv").addEventListener("input",()=>refresh());
- g("e-save").addEventListener("click",e=>{
-  if(g("e-met").value!=="Dinheiro"||g("pdv-recv").value.trim()==="")return;
-  const t=totals();let rc;
-  try{rc=cents(g("pdv-recv").value)}catch(x){e.preventDefault();e.stopImmediatePropagation();g("pdv-recv").focus();return toast("Valor recebido inválido.")}
-  if(t.total>0&&rc<t.total){e.preventDefault();e.stopImmediatePropagation();g("pdv-recv").focus();toast("O valor recebido é menor que o total da venda.")}
- },true);
-
- /* ---- aviso de conexão (só aparece quando há algo a resolver) ---- */
- function status(){
-  const el=g("pdv-live"),tx=g("pdv-live-t");if(!el)return;
-  let st="ok",txt="";
-  if(!navigator.onLine){st="off";txt="Sem internet"}
-  else if(S.pendingSale||S.pendingReceipt){st="pend";txt="Venda pendente de confirmação"}
-  el.dataset.st=st;tx.textContent=txt;el.hidden=st==="ok";
- }
-
- /* ---- coluna do cupom: cabe na tela e mantém "Finalizar" visível ---- */
- let fitQ=false;
- function fitSide(){
-  const s=document.querySelector("#t-ent .pdv-side");if(!s)return;
-  if(innerWidth<1000||document.body.dataset.tab!=="ent"){s.style.maxHeight="";s.style.top="";return}
-  const hb=document.querySelector("header"),stick=(hb&&getComputedStyle(hb).position!=="static"?hb.offsetHeight:0)+12;
-  s.style.top=stick+"px";
-  const top=Math.max(s.getBoundingClientRect().top,stick);
-  s.style.maxHeight=Math.max(380,innerHeight-top-12)+"px";
- }
- const fitSoon=()=>{if(fitQ)return;fitQ=true;requestAnimationFrame(()=>{fitQ=false;fitSide()})};
- addEventListener("scroll",fitSoon,{passive:true});addEventListener("resize",fitSoon);
-
- /* ---- destaque da linha alterada ---- */
- let prevQ=new Map();
- function flash(){
-  const c=g("e-cart"),lines=c.querySelectorAll(".pdv-line");let last=null;
-  CART.forEach((i,x)=>{if(prevQ.get(i.id)!==i.qty&&lines[x]){lines[x].classList.add("flash");last=lines[x]}});
-  prevQ=new Map(CART.map(i=>[i.id,i.qty]));
-  if(last&&c.scrollHeight>c.clientHeight)c.scrollTop=Math.max(0,last.offsetTop-8);
- }
-
- /* ---- atualização geral ---- */
- function refresh(){
-  if(inRefresh)return;inRefresh=true;
-  try{
-   applyPct();
-   const t=totals(),hasProd=!!CART.length||!!g("e-prod").value;
-   g("pdv-total").textContent=brl(t.total);
-   g("pdv-sum").innerHTML=t.sub>0&&!t.err?`<div><span>Subtotal</span><b>${brl(t.sub)}</b></div>`+(t.dc>0?`<div class="dc"><span>Desconto</span><b>− ${brl(t.dc)}</b></div>`:""):"";
-   const er=g("pdv-err");er.hidden=!t.err;er.textContent=t.err;
-   g("e-val").readOnly=hasProd;
-   g("e-val").closest(".pdv-manual").hidden=hasProd;
-   if(t.dc>0)g("pdv-discd").open=true;
-   if(!hasProd&&g("e-val").value.trim()!=="")g("pdv-manuald").open=true;
-   g("e-save").textContent=t.total>0?"Finalizar venda · "+brl(t.total):"Finalizar venda";
-   const n=CART.length;g("pdv-cn").textContent=n?"("+n+" "+(n>1?"itens":"item")+")":"";g("pdv-clear").hidden=!n;
-   drawCash(t);status();flash();fitSoon();
-   if(document.activeElement!==g("pdv-q")||g("pdv-q").value.trim()==="")drawResults();
-  }catch(e){console.warn("PDV",e)}
-  finally{inRefresh=false}
- }
- window.pdvRefresh=refresh;window.pdvTotals=totals;
- ["e-val","e-qty"].forEach(id=>g(id).addEventListener("input",refresh));
- g("e-prod").addEventListener("change",refresh);
- g("e-met").addEventListener("change",()=>{
-  if(["Fiado","Futuro"].includes(g("e-met").value)){const d=document.querySelector("#a-venda .sv-more");if(d)d.open=true}
-  refresh();
- });
- window.addEventListener("online",refresh);window.addEventListener("offline",refresh);
-
- /* ---- atalhos de teclado ---- */
- document.addEventListener("keydown",e=>{
-  if(document.body.dataset.tab!=="ent"||e.altKey||e.metaKey||document.querySelector("dialog[open]"))return;
-  const el=document.activeElement,typing=el&&(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)||el.isContentEditable);
-  if(e.key==="F2"||e.key==="F3"){e.preventDefault();g("pdv-q").focus();g("pdv-q").select();return}
-  if(e.key==="F9"||(e.key==="Enter"&&e.ctrlKey)){e.preventDefault();g("e-save").click();return}
-  if(!typing&&!e.ctrlKey&&/^[1-5]$/.test(e.key)){
-   const b=g("sv-pay").querySelectorAll("[data-m]")[+e.key-1];if(b){e.preventDefault();b.click()}
-  }
- });
-
- /* ---- foco: ao abrir o PDV e depois do recibo (só com teclado/mouse, não no celular) ---- */
- new MutationObserver(()=>{if(document.body.dataset.tab==="ent"){refresh();if(fine)setTimeout(()=>g("pdv-q").focus(),60)}}).observe(document.body,{attributes:true,attributeFilter:["data-tab"]});
- const rd=g("rdlg");if(rd)rd.addEventListener("close",()=>{if(document.body.dataset.tab==="ent"&&fine)g("pdv-q").focus()});
- refresh();
-})();
-</script>
-
-<script id="m7-pdv-hold-v103">
-/* v103: vendas suspensas — guarda o carrinho no aparelho (por empresa) e retoma depois */
-(()=>{
- const g=id=>document.getElementById(id);
- if(!g("pdv-hold")||!g("pdv-held")||typeof window.pdvRefresh!=="function")return;
- const MAX=10,key=()=>"m7:held:v1:"+activeStorageKey;
- const load=()=>{try{const a=JSON.parse(localStorage.getItem(key())||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}};
- const store=a=>{try{localStorage.setItem(key(),JSON.stringify(a));return true}catch(e){toast("Não foi possível guardar a venda suspensa neste aparelho.");return false}};
- const hasContent=()=>CART.length>0||!!g("e-prod").value||(parseFloat(g("e-val").value)||0)>0;
- const FIELDS=["e-disc","pdv-dpct","e-cli","e-tel","e-due","e-par","e-desc"];
- const hhmm=t=>new Date(t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
-
- function capture(){
-  if(!CART.length&&g("e-prod").value){g("e-add").click();if(!CART.length)return null}
-  if(!hasContent())return null;
-  const t=window.pdvTotals?pdvTotals():{total:0};
-  const f={};FIELDS.forEach(id=>f[id]=g(id).value);
-  return{id:crypto.randomUUID(),at:Date.now(),cart:CART.map(i=>({...i})),f,manual:CART.length?null:g("e-val").value,met:g("e-met").value,total:t.total,client:g("e-cli").value.trim()};
- }
- function reset(){
-  CART=[];["e-val","e-desc","e-disc","pdv-dpct","pdv-recv","e-cli","e-cli-sel","e-tel","e-due"].forEach(id=>g(id).value="");
-  g("e-par").value=1;g("e-prod").value="";g("e-qty").value=1;syncQtyField();
-  g("e-met").value="Pix";g("e-met").dispatchEvent(new Event("change"));drawCart();
- }
- function suspend(){
-  const held=load();
-  if(held.length>=MAX)return toast("Limite de "+MAX+" vendas suspensas. Retome ou descarte uma antes.");
-  const h=capture();if(!h)return toast("Nada para suspender: o carrinho está vazio.");
-  held.push(h);if(!store(held))return;
-  reset();toast("Venda suspensa. Atenda o próximo cliente.");render();
-  if(matchMedia("(pointer:fine)").matches)g("pdv-q").focus();
- }
- function restore(h){
-  reset();const notes=[];
-  const items=[];
-  (h.cart||[]).forEach(i=>{
-   const p=(S.pr||[]).find(x=>x.id===i.id&&x.status!=="inactive");
-   if(!p){notes.push(i.name+" não existe mais e foi removido");return}
-   if(Number(p.price)!==Number(i.price)){notes.push(p.name+": preço atualizado para "+R(p.price));i.price=p.price;i.cost=p.cost}
-   items.push(i);
-  });
-  CART=items;
-  FIELDS.forEach(id=>g(id).value=h.f[id]||"");
-  g("e-cli-sel").value="";
-  g("e-met").value=h.met||"Pix";g("e-met").dispatchEvent(new Event("change"));
-  if(!items.length&&h.manual!=null)g("e-val").value=h.manual;
-  drawCart();
-  if(notes.length)setTimeout(()=>toast("Atenção: "+notes.join("; ")+"."),50);
- }
- function resume(id){
-  let held=load();const h=held.find(x=>x.id===id);if(!h)return;
-  held=held.filter(x=>x.id!==id);
-  if(hasContent()){const cur=capture();if(cur)held.push(cur);else return}
-  if(!store(held))return;
-  restore(h);render();
- }
- function discard(id){
-  const h=load().find(x=>x.id===id);if(!h)return;
-  if(!confirm("Descartar a venda suspensa de "+R(h.total/100)+"? Os itens serão perdidos."))return;
-  store(load().filter(x=>x.id!==id));render();
- }
-
- let lastRaw=null,lastKey=null;
- function render(force){
-  g("pdv-hold").disabled=!hasContent();
-  const k=key(),raw=localStorage.getItem(k)||"[]";
-  if(!force&&raw===lastRaw&&k===lastKey)return;lastRaw=raw;lastKey=k;
-  const held=load(),box=g("pdv-held");
-  box.hidden=!held.length;
-  box.innerHTML=held.length?`<div class="pdv-held-h">Vendas suspensas (${held.length})</div>`+held.map((h,n)=>{
-   const q=(h.cart||[]).reduce((a,i)=>a+(isFractional(i)?1:Number(i.qty)),0);
-   return `<div class="pdv-hc"><button type="button" class="r" data-r="${esc(h.id)}"><span>▶ Venda ${n+1} · ${R(h.total/100)}</span><small>${q?q+" ite"+(q>1?"ns":"m")+" · ":"Valor avulso · "}${hhmm(h.at)}${h.client?" · "+esc(h.client):""}</small></button><button type="button" class="d" data-d="${esc(h.id)}" aria-label="Descartar venda suspensa ${n+1}" title="Descartar">✕</button></div>`}).join(""):"";
- }
- g("pdv-held").addEventListener("click",e=>{
-  const r=e.target.closest("[data-r]");if(r)return resume(r.dataset.r);
-  const d=e.target.closest("[data-d]");if(d)discard(d.dataset.d);
- });
- g("pdv-hold").addEventListener("click",suspend);
- ["input","change"].forEach(ev=>g("a-venda").addEventListener(ev,()=>{g("pdv-hold").disabled=!hasContent()}));
- document.addEventListener("keydown",e=>{
-  if(e.key!=="F4"||document.body.dataset.tab!=="ent"||e.altKey||e.ctrlKey||e.metaKey||document.querySelector("dialog[open]"))return;
-  e.preventDefault();suspend();
- });
- const base=window.pdvRefresh;window.pdvRefresh=()=>{base();render()};
- new MutationObserver(()=>render(true)).observe(document.body,{attributes:true,attributeFilter:["data-tab"]});
- render(true);
 })();
 </script>
